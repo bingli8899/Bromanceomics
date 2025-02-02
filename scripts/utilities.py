@@ -7,6 +7,28 @@ count_unique_species: count the number of species in a given column in a given d
 """
 import pandas as pd
 from collections import defaultdict # make a mutable dic
+import os
+
+def get_delimiter(input_file):
+    """
+    Allows all below functions to handle both tsv and csv
+    Parameters:
+        input_file (str): The path to the input file
+    Returns:
+        str: The delimiter ("," for CSV, "\t" for TSV).
+    Raises:
+        ValueError: If the file format is not supported.
+    """
+    _, file_extension = os.path.splitext(input_file)
+    file_extension = file_extension.lower()
+    
+    if file_extension == ".tsv":
+        return "\t"
+    elif file_extension == ".csv":
+        return ","
+    else:
+        raise ValueError("Oh no. This format is not supported. Use a .csv or .tsv file.")
+
 
 def extract_accessions(input_file, output_file, patterns, column_name):
     """
@@ -21,7 +43,8 @@ def extract_accessions(input_file, output_file, patterns, column_name):
     Output:
     - Saves a file with the filtered rows.
     """
-    df = pd.read_csv(input_file, sep="\t", header=0)
+    delimiter = get_delimiter(input_file)
+    df = pd.read_csv(input_file, sep=delimiter, header=0)
     mask = df[column_name].astype(str).apply(lambda x: any(p in x for p in patterns))
     filtered_df = df[mask]
     filtered_df.to_csv(output_file, sep="\t", index=False)
@@ -33,7 +56,8 @@ def count_unique_species(input_file,column_name):
     - input_file (str): Path to the input tsv file
     - column_name (str): Column name to occut 
     """
-    df = pd.read_csv(input_file, sep="\t", header=0)
+    delimiter = get_delimiter(input_file)
+    df = pd.read_csv(input_file, sep=delimiter, header=0)
     sp_count = df[column_name].nunique()
     return sp_count
 
@@ -46,7 +70,8 @@ def count_occurrence(input_file, output_file, column_name):
     Return: 
     - dic{species:count}
     """
-    df = pd.read_csv(input_file, sep="\t", header=0)
+    delimiter = get_delimiter(input_file)
+    df = pd.read_csv(input_file, sep=delimiter, header=0)
     lst = df[column_name].astype(str).tolist()
     dic = defaultdict(int)
     for string in lst:
@@ -56,12 +81,12 @@ def count_occurrence(input_file, output_file, column_name):
     return dic 
 
 
-def count_genera(dic):
+def count_genera(dic, current_dataset):
     """
     Counts occurrences of genera from a dictionary where keys are species names.
-    
     Args:
     - dic (dict): Dictionary where keys are species names, and values are counts.
+    - current_data(str): A string specifying which dataset is running, only used for printing
     Output:
     - Prints a formatted table of genus counts.
     """
@@ -71,12 +96,59 @@ def count_genera(dic):
         genus = key.split(" ")[0]  
         genera[genus] += count 
     sorted_genera = sorted(genera.items(), key=lambda x: x[0])
-    print("\n Genera Counts\n" + "=" * 25)
+    print(f"\n Genera Counts in ${current_dataset}\n" + "=" * 25)
     print(f"{'Genus':<20} {'Count':<10}")  
     print("-" * 30)
     for genus, count in sorted_genera:
         print(f"{genus:<20} {count:<10}")  
     print("=" * 30)
+
+def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_name_2, current_dataset, dataset_to_be_compared):
+    """
+    Compare unique species between two datasets and print the differences.
+    Args: 
+        input1: Path to current dataset 
+        input2: Path to the dataset to be compared 
+        column_name_1: Column name for species in input1
+        column_name_2: Column name for species in input2 
+
+        Args only used for printing results: 
+        current_dataset (str): A string to specifying the name for the current dataset
+        dataset_to_be_compared (str): A string to specidying the name for the dataset to be compared 
+    
+    Return: 
+        Output results in terminal 
+        set(only_in_set1): Set for species only in current_dataset 
+        set(only_in_set2): Set for species only in the dataset to be compared 
+        set(in_both): Set for species present in both dataset 
+
+    """
+    delimiter1 = get_delimiter(input1) 
+    delimiter2 = get_delimiter(input2)
+    df1 = pd.read_csv(input1, sep=delimiter1, header=0)
+    df2 = pd.read_csv(input2, sep=delimiter2, header=0)
+    set1 = set(df1[column_name_1].dropna())
+    set2 = set(df2[column_name_2].dropna())
+
+    only_in_set1 = sorted(set1 - set2)
+    only_in_set2 = sorted(set2 - set1)
+    in_both = sorted(set1 & set2)
+
+    print(f"\nSpecies only in ${current_dataset} dataset. In total: {len(only_in_set1)}")
+    for species in only_in_set1:
+        print(f"  - {species}")
+    print(f"\nSpecies only in ${dataset_to_be_compared} datasets. In total: {len(only_in_set2)}")
+    for species in only_in_set2:
+        print(f"  - {species}")
+    print(f"\nSpecies in  (${current_dataset} dataset & ${dataset_to_be_compared} dataset). In total: {len(in_both)}")
+    for species in in_both:
+        print(f"  - {species}")
+
+    return set(only_in_set1), set(only_in_set2), set(in_both) # better to be set to make it faster 
+
+
+
+    
 
 
 
