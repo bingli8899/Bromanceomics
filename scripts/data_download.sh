@@ -9,14 +9,11 @@ esearch -db nucleotide -query "Bromeliaceae[Organism] AND (plastome[Title] OR pl
 
 # Get Metda-date
 (
-echo -e "AccessionVersion\tTitle\tLength\tCreateDate\tTaxId\tSourceDb\tOrganism\tSRA"
+echo -e "AccessionVersion\tTitle\tCreateDate\tLength\tSourceDb\tOrganism"
 cat "$FullPlasData/bromeliaceae_assembled_plastome_GenBank_lst.txt" | \
   epost -db nucleotide | \
   esummary | \
-  xtract -pattern DocumentSummary -element AccessionVersion,Title,Length,CreateDate,TaxId,SourceDb,Organism,SRA
+  xtract -pattern DocumentSummary -element AccessionVersion,Title,CreateDate,Length,SourceDb,Organism
 ) > "$FullPlasData/bromeliaceae_plastome_metadata.tsv"
-
-
-### Download raw reads of WGS and Genome Skimming from SRA 
 
 
