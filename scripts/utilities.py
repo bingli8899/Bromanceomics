@@ -144,7 +144,14 @@ def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_nam
     for species in in_both:
         print(f"  - {species}")
 
-    return set(only_in_set1), set(only_in_set2), set(in_both) # better to be set to make it faster 
+    return set(only_in_set1), set(only_in_set2), set(in_both) 
+
+def save_accessions_to_txt(input_file, column_name, output_file):
+    delimiter = get_delimiter(input_file)
+    df = pd.read_csv(input_file, sep=delimiter, header=0)
+    df[column_name].to_csv(output_file, index=False, header=False)
+    print(f"Accession numbers saved to {output_file}")
+
 
 
 

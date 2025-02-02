@@ -11,7 +11,8 @@ import sys # save all printed out to a log file
 
 # Set up arguments 
 parser = argparse.ArgumentParser(description="Script to download and process data.")
-parser.add_argument("--enable_download", action="store_true", help="Enable dataset download.")
+parser.add_argument("--metadata_download", action="store_true", help="Enable metadata dataset download.")
+parser.add_argument("--rawdata_download", action="store_true", help="Enable rawdataset download.")
 parser.add_argument("--output_dir", type = str, default=str(Path.cwd()), help="Specify the output directory (default: current working directory).")
 parser.add_argument("--date", type = str, default=None, help="Date to run the code. Important because online dataset are date-sensitive")
 args = parser.parse_args()
@@ -36,12 +37,12 @@ sys.stdout = log_file # save print out to a log file
 
 print(f"GetData.py script is running on ${date_info}") 
 
-# Download dataset if enable-download is specified 
-if args.enable_download: 
-    print("Enable downloading data for full plastome, WGS, and Target Capture")
-    subprocess.run(["./scripts/data_download.sh", full_plastome_dir, wgs_dir, targetCap_dir], capture_output=True, text=True)
+# Download meta dataset first if metadata_download is specified 
+if args.metadata_download: 
+    print("Enable downloading META data for full plastome, WGS, and Target Capture")
+    subprocess.run(["./scripts/data_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, "true", "false"], capture_output=True, text=True)
 else: 
-    print("Skipped downloading data, since --enable_download not specified")
+    print("Skipped downloading meta data, since --metadata_download not specified")
 
 #--------------Get and extract data for full plastome from GenBank --------------------# 
 #--- Here, it will extract data from GenBank and find full plastome assembly only -----# 
@@ -142,8 +143,19 @@ for species in in_wgs_compared_to_tc_pl:
 # Output to a log file 
 sys.stdout = sys.__stdout__
 log_file.close()
-
 print(f"Done. Check the out.log file in ${data_dir}")
+
+# Download raw data if downloading raw data is specified 
+if args.rawdata_download: 
+
+    # Get accessions for Full Plastome: 
+    
+
+    print("Enable downloading RAW data for full plastome, WGS, and Target Capture")
+    subprocess.run(["./scripts/data_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, "false", "true"], capture_output=True, text=True)
+else: 
+    print("Skipped downloading raw data, since --rawdata_download not specified")
+
 
 
 
