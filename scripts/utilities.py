@@ -103,7 +103,7 @@ def count_genera(dic, current_dataset):
         print(f"{genus:<20} {count:<10}")  
     print("=" * 30)
 
-def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_name_2, current_dataset, dataset_to_be_compared):
+def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_name_2, current_dataset, dataset_to_be_compared, output_path):
     """
     Compare unique species between two datasets and print the differences.
     Args: 
@@ -111,6 +111,7 @@ def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_nam
         input2: Path to the dataset to be compared 
         column_name_1: Column name for species in input1
         column_name_2: Column name for species in input2 
+        output_path: Outputs for the csv 
 
         Args only used for printing results: 
         current_dataset (str): A string to specifying the name for the current dataset
@@ -120,7 +121,7 @@ def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_nam
         Output results in terminal 
         set(only_in_set1): Set for species only in current_dataset 
         set(only_in_set2): Set for species only in the dataset to be compared 
-        set(in_both): Set for species present in both dataset 
+        Wirte results into two files 
 
     """
     delimiter1 = get_delimiter(input1) 
@@ -132,25 +133,36 @@ def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_nam
 
     only_in_set1 = sorted(set1 - set2)
     only_in_set2 = sorted(set2 - set1)
-    in_both = sorted(set1 & set2)
 
-    print(f"\nSpecies only in ${current_dataset} dataset. In total: {len(only_in_set1)}")
+    print(f"\nSpecies only in {current_dataset} dataset. In total: {len(only_in_set1)}")
+    print("-" * 30)
     for species in only_in_set1:
         print(f"  - {species}")
-    print(f"\nSpecies only in ${dataset_to_be_compared} datasets. In total: {len(only_in_set2)}")
+    print("=" * 30)
+
+    print(f"\nSpecies only in {dataset_to_be_compared} datasets. In total: {len(only_in_set2)}")
+    print("-" * 30)
     for species in only_in_set2:
         print(f"  - {species}")
-    print(f"\nSpecies in  (${current_dataset} dataset & ${dataset_to_be_compared} dataset). In total: {len(in_both)}")
-    for species in in_both:
-        print(f"  - {species}")
+    print("=" * 30)
 
-    return set(only_in_set1), set(only_in_set2), set(in_both) 
+    # Write the results into .csv files 
+    df_only_in_set1 = df1[df1[column_name_1].isin(only_in_set1)]
+    d_set1_output = os.path.join(output_path, F"Sp_In{current_dataset}_NotIn{dataset_to_be_compared}.csv")
+    df_only_in_set1.to_csv(d_set1_output)
 
-def save_accessions_to_txt(input_file, column_name, output_file):
+    df_only_in_set2 = df2[df2[column_name_2].isin(only_in_set2)]
+    d_set2_output = os.path.join(output_path, F"Sp_In{dataset_to_be_compared}_NotIn{current_dataset}.csv") 
+    df_only_in_set2.to_csv(d_set2_output)
+
+    return set(only_in_set1), set(only_in_set2)
+
+def find_accessions(input_file, column_name):
     delimiter = get_delimiter(input_file)
     df = pd.read_csv(input_file, sep=delimiter, header=0)
-    df[column_name].to_csv(output_file, index=False, header=False)
-    print(f"Accession numbers saved to {output_file}")
+    return df[column_name].tolist()
+
+
 
 
 

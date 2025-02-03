@@ -8,6 +8,7 @@ import utilities
 import argparse
 from datetime import datetime # Include data in the system if not specified 
 import sys # save all printed out to a log file 
+import shutil # trasport files between different system,m 
 
 # Set up arguments 
 parser = argparse.ArgumentParser(description="Script to download and process data.")
@@ -20,27 +21,35 @@ args = parser.parse_args()
 date_info = args.date if args.date else datetime.now().strftime("%Y-%m-%d") # If date not specified, get the date from the system 
 
 # Create paths 
-current_dir =  Path(args.output_dir).resolve()
+current_dir = Path.cwd()
 data_dir = os.path.join(current_dir,"data")
 log_file = os.path.join(data_dir, "out.log") # output log file
 full_plastome_dir = os.path.join(data_dir, "full_plastome")
 wgs_dir = os.path.join(data_dir, "wgs")
 targetCap_dir = os.path.join(data_dir, "Target_Capture")
 
+output_path = Path(args.output_dir)
+pl_output_path = os.path.join(output_path, "Plastome_Assemblies")
+wgs_output_path = os.path.join(output_path, "WGS_RawReads")
+tc_output_path = os.path.join(output_path, "TargetCap_RawRreads")
+
 os.makedirs(data_dir, exist_ok=True) 
-os.makedirs(full_plastome_dir, exist_ok=True) # This stores all data and analysis for full plastome 
+os.makedirs(full_plastome_dir, exist_ok=True) 
 os.makedirs(wgs_dir, exist_ok=True) 
 os.makedirs(targetCap_dir, exist_ok = True)
+os.makedirs(pl_output_path, exist_ok=True)
+os.makedirs(wgs_output_path, exist_ok=True)
+os.makedirs(tc_output_path, exist_ok=True)
 
 log_file = open(log_file, "w")
 sys.stdout = log_file # save print out to a log file 
 
-print(f"GetData.py script is running on ${date_info}") 
+print(f"GetData.py script is running on {date_info}") 
 
 # Download meta dataset first if metadata_download is specified 
 if args.metadata_download: 
     print("Enable downloading META data for full plastome, WGS, and Target Capture")
-    subprocess.run(["./scripts/data_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, "true", "false"], capture_output=True, text=True)
+    subprocess.run(["./scripts/metadata_download.sh", full_plastome_dir, wgs_dir, targetCap_dir], capture_output=True, text=True)
 else: 
     print("Skipped downloading meta data, since --metadata_download not specified")
 
@@ -54,20 +63,20 @@ else:
 
 current_dataset = "Full Plastome"
 print("#--------------------------------------#")
-print(f"Processing ${current_dataset}:")
+print(f"Processing {current_dataset}:")
 
 patterns = ["chloroplast, complete genome"] # Only extract the accession with "chloroplast, complete genome" in its title
 column_name = "Title"
 fullplastome_lst = os.path.join(full_plastome_dir , "Brod_complete_plastome.tsv")
 utilities.extract_accessions(os.path.join(full_plastome_dir,"bromeliaceae_plastome_metadata.tsv"), fullplastome_lst, patterns, column_name) # Only extract complete chloroplast genome
-print(f"Assemblies of ${current_dataset} accessions are extracted to ${fullplastome_lst}, containing accessions named with ${patterns}")
+print(f"Assemblies of {current_dataset} accessions are extracted to {fullplastome_lst}, containing accessions named with {patterns}")
 
 # Find num of unique species and counts for each sp: 
 fullplastome_spCount = utilities.count_unique_species(fullplastome_lst, "Organism")
 fullplastome_sp_counts = os.path.join(full_plastome_dir, "full_plastome_sp_counts.tsv")
 FPcount_dic = utilities.count_occurrence(fullplastome_lst, fullplastome_sp_counts, "Organism")
-print(f"Species and counts are written to ${fullplastome_sp_counts}")
-print("There are ", fullplastome_spCount, f" unique species in the ${current_dataset} dataset")
+print(f"Species and counts are written to {fullplastome_sp_counts}")
+print("There are ", fullplastome_spCount, f" unique species in the {current_dataset} dataset")
 
 # Check how many genera and its corresponding counts 
 utilities.count_genera(FPcount_dic, current_dataset)
@@ -78,29 +87,30 @@ utilities.count_genera(FPcount_dic, current_dataset)
 #   1) a Metadata file called bromeliaceae_wgs_metadata.csv, containing all srr runs meeting the search criteria listed in data_download.sh 
 #   2) Brod_wgs.tsv, which contains all accession sequenced by WGS 
 #   3) wgs_sp_counts.tsv --> Unique species + number of counts
+#   4) Generate two comparison files in data_dir 
 current_dataset = "WGS"
 print("#--------------------------------------#")
-print(f"Processing ${current_dataset}:")
+print(f"Processing {current_dataset}:")
 
 patterns = ["WGS"] # case_sensitive
 column_name = "LibraryStrategy" # Only select "wgs" from LibraryStrategy 
 wgs_lst = os.path.join(wgs_dir, "Brod_wgs.tsv")
 utilities.extract_accessions(os.path.join(wgs_dir,"bromeliaceae_wgs_metadata.csv"), wgs_lst, patterns, column_name)
-print(f"${current_dataset} accessions are extracted to ${wgs_lst}, containing accessions named with ${patterns}")
+print(f"{current_dataset} accessions are extracted to {wgs_lst}, containing accessions named with {patterns}")
 
 # Count per sp: 
 wgs_spCount = utilities.count_unique_species(wgs_lst, "ScientificName")
 wgs_sp_counts = os.path.join(wgs_dir, "wgs_sp_counts.tsv")
 WGScount_dic = utilities.count_occurrence(wgs_lst, wgs_sp_counts, "ScientificName") 
-print(f"Species and counts are written to ${wgs_sp_counts}")
-print("There are ", wgs_spCount, f" unique species in the ${current_dataset} dataset") 
+print(f"Species and counts are written to {wgs_sp_counts}")
+print("There are ", wgs_spCount, f" unique species in the {current_dataset} dataset") 
 
 utilities.count_genera(WGScount_dic, current_dataset)
 
 dataset_to_be_compared="Full Plastome"
-print(f"Comparing species present between ${current_dataset} and ${dataset_to_be_compared}")
+print(f"Comparing species present between {current_dataset} and {dataset_to_be_compared}")
 # Now, what are some species that have a overlap with the full plastome assembly dataset? 
-in_wgs_compared_to_pl, in_pl_compared_to_wgs, in_both_wgs_pl = utilities.compare_unique_species_btw2dataset(fullplastome_sp_counts, wgs_sp_counts, "Organism", "ScientificName", current_dataset, dataset_to_be_compared) # see utilities 
+in_wgs_compared_to_pl, in_pl_compared_to_wgs = utilities.compare_unique_species_btw2dataset(wgs_lst, fullplastome_lst, "ScientificName", "Organism", current_dataset, dataset_to_be_compared, data_dir) # see utilities 
 
 #--------------Get and extract data for raw data from SRA --------------------# 
 #------------- Here, it will extract data from SRA and find Target Capture only -------------# 
@@ -108,26 +118,27 @@ in_wgs_compared_to_pl, in_pl_compared_to_wgs, in_both_wgs_pl = utilities.compare
 #   1) bromeliaceae_target_capture_metadata.csv, metadata from SRA
 #   2) Brod_target_capture.tsv, only accession with TargetCapture
 #   3) TargetCapure_sp_counts.tsv, containing unique species + counts 
+#   4) Generates two comparison files in data_dir
 current_dataset = "Target Capture"
 print("#--------------------------------------#")
-print(f"Processing ${current_dataset}:")
+print(f"Processing {current_dataset}:")
 
 patterns = ["Targeted-Capture"] 
 column_name = "LibraryStrategy" # Only extract target capture 
 targetCap_lst = os.path.join(targetCap_dir, "Brod_target_capture.tsv")
 utilities.extract_accessions(os.path.join(targetCap_dir,"bromeliaceae_target_capture_metadata.csv"), targetCap_lst, patterns, column_name)
-print(f"${current_dataset} accessions are extracted to ${targetCap_lst}, containing accessions named with ${patterns}")
+print(f"{current_dataset} accessions are extracted to {targetCap_lst}, containing accessions named with {patterns}")
 
 targetCap_spCount = utilities.count_unique_species(targetCap_lst, "ScientificName")
 targetCap_sp_counts = os.path.join(targetCap_dir, "TargetCapure_sp_counts.tsv")
 TargetCap_count_dic = utilities.count_occurrence(targetCap_lst, targetCap_sp_counts, "ScientificName")
-print(f"Species and counts are written to ${targetCap_sp_counts}")
-print("There are ", targetCap_spCount, f" unique species in the ${current_dataset} dataset") 
+print(f"Species and counts are written to {targetCap_sp_counts}")
+print("There are ", targetCap_spCount, f" unique species in the {current_dataset} dataset") 
 
 utilities.count_genera(TargetCap_count_dic, current_dataset) 
 
-print(f"Comparing species present between ${current_dataset} and ${dataset_to_be_compared}")
-in_tc_compared_to_pl, in_pl_compared_to_tc, in_both_tc_pl = utilities.compare_unique_species_btw2dataset(fullplastome_sp_counts, targetCap_sp_counts, "Organism", "ScientificName", current_dataset, dataset_to_be_compared) 
+print(f"Comparing species present between {current_dataset} and {dataset_to_be_compared}")
+in_tc_compared_to_pl, in_pl_compared_to_tc = utilities.compare_unique_species_btw2dataset(targetCap_lst, fullplastome_lst, "ScientificName", "Organism", current_dataset, dataset_to_be_compared, data_dir) 
 
 # How about between WGS and Target Capture? How many species are overlapping between WGS and TC while not in Full plastome? 
 in_tc_compared_to_wgs_pl = sorted(in_tc_compared_to_pl - in_wgs_compared_to_pl) # find species in tc but not in wgs and pl 
@@ -143,16 +154,53 @@ for species in in_wgs_compared_to_tc_pl:
 # Output to a log file 
 sys.stdout = sys.__stdout__
 log_file.close()
-print(f"Done. Check the out.log file in ${data_dir}")
+print(f"Done. Check the out.log file in {data_dir}")
+
+#---------------- Download real data based on selectopn made above -----------------------# 
+# For WGS and Target Capture, let's extract the accessions of species not present in Full Plastome dataset 
+# Because full plastome dataset contains reference plastome genomes, which will be the primary dataset to be used 
+# Species in WGS while not in Full Plastome
+
 
 # Download raw data if downloading raw data is specified 
 if args.rawdata_download: 
 
-    # Get accessions for Full Plastome: 
-    
+    # Download full plastome assemblies: 
+    accession_fullplastome = os.path.join(full_plastome_dir, "accession_fullplastome.txt")
+    pl_acc_list = utilities.find_accessions(fullplastome_lst, "AccessionVersion")
 
-    print("Enable downloading RAW data for full plastome, WGS, and Target Capture")
-    subprocess.run(["./scripts/data_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, "false", "true"], capture_output=True, text=True)
+    for pl_acc in pl_acc_list: 
+        output_fasta = f"{pl_acc}.fasta"
+        tmp_fasta = os.path.join(full_plastome_dir, output_fasta)
+        end_fasta_path = os.path.join(pl_output_path, output_fasta) 
+
+        download_command = f"esearch -db nucleotide -query {pl_acc} | efetch -format fasta > {tmp_fasta}"
+        mv_command = f"mv {tmp_fasta} {end_fasta_path}"
+        subprocess.run(download_command, shell=True, check=True) # download fasta files 
+        subprocess.run(mv_command, shell=True, check=True)
+        print(f"Downloaded and moved {output_fasta} into {pl_output_path}")
+
+    # # Download WGS raw reads
+    # # Select all accessions with sp in WGS not in Full Plastome
+    In_wgs_NotIn_FullPlas = os.path.join(data_dir, "Sp_InWGS_NotInFull Plastome.csv")
+    wgs_run_lst = utilities.find_accessions(In_wgs_NotIn_FullPlas, "Run") 
+
+    executable_path = os.path.join(current_dir, "executables")
+    prefetch = os.path.join(executable_path, "prefetch")
+
+    for wgs_run in wgs_run_lst: 
+        subprocess.run([f"{prefetch}", wgs_run], check=True)
+        # temp_dir = os.path.join()---> write the path to srr output 
+
+
+
+
+
+    # # Download Target Capture raw reads: 
+    # # Select all accessions with sp in TC but not in Full Plastome
+    # In_wgs_NotIn_TC = os.path.join(data_dir, "Sp_InTC_NotInFull Plastome.csv")
+    # utilities.find_accessions(In_wgs_NotIn_TC, "AccessionVersion") 
+
 else: 
     print("Skipped downloading raw data, since --rawdata_download not specified")
 
