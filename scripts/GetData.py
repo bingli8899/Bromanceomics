@@ -20,6 +20,7 @@ parser.add_argument("--output_dir", type = str, default=str(Path.cwd()), help="S
 parser.add_argument("--date", type = str, default=None, help="Date to run the code. Important because online dataset are date-sensitive")
 parser.add_argument("--overwrite_log", action="store_true", help="Overwrite existing log file instead of appending.")
 parser.add_argument("--process_metadata", action="store_true", help="Enable processing downloaded metadata")
+parser.add_argument("--organism_group", type = str, help="Target organism group")
 args = parser.parse_args()
 
 if not any([
@@ -28,7 +29,8 @@ if not any([
     args.target_capture_download,
     args.wgs_rawdata_download,
     args.process_metadata,
-    args.overwrite_log  # Boolean flag
+    args.overwrite_log, 
+    args.organism_group
 ]):
     print("Seriously?! What are u doing? Set at least one argument!")
     parser.print_help()
@@ -49,6 +51,12 @@ pl_output_path = os.path.join(output_path, "Plastome_Assemblies")
 wgs_output_path = os.path.join(output_path, "WGS_RawReads")
 tc_output_path = os.path.join(output_path, "TargetCap_RawRreads")
 
+# Create paths 
+os.makedirs(data_dir, exist_ok=True) 
+os.makedirs(full_plastome_dir, exist_ok=True) 
+os.makedirs(wgs_dir, exist_ok=True) 
+os.makedirs(targetCap_dir, exist_ok = True)
+
 # Start writing log file 
 used_args = {
     "metadata_download": args.metadata_download,
@@ -58,7 +66,8 @@ used_args = {
     "process_metadata": args.process_metadata,
     "output_dir": args.output_dir,
     "date": args.date,
-    "overwrite_log": args.overwrite_log
+    "overwrite_log": args.overwrite_log,
+    "organism_group": args.organism_group
 }
 
 # If --overwrite_log, then overwrite log file, if not, appending log file to a currently existing log file 
@@ -72,19 +81,11 @@ for arg, value in used_args.items(): # print arguments used
 print("#----------------------------------------------------------#")
 print(f"GetData.py script is running on {date_info}") 
 
-# Create paths 
-os.makedirs(data_dir, exist_ok=True) 
-os.makedirs(full_plastome_dir, exist_ok=True) 
-os.makedirs(wgs_dir, exist_ok=True) 
-os.makedirs(targetCap_dir, exist_ok = True)
-os.makedirs(pl_output_path, exist_ok=True)
-os.makedirs(wgs_output_path, exist_ok=True)
-os.makedirs(tc_output_path, exist_ok=True)
-
 # Download meta dataset first if metadata_download is specified 
+group = args.organism_group 
 if args.metadata_download: 
     print("Enable downloading META data for full plastome, WGS, and Target Capture")
-    subprocess.run(["./scripts/metadata_download.sh", full_plastome_dir, wgs_dir, targetCap_dir], capture_output=True, text=True)
+    subprocess.run(["./scripts/metadata_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, group], capture_output=True, text=True)
 else: 
     print("Skipped downloading meta data, since --metadata_download not specified")
 
@@ -93,19 +94,19 @@ if args.process_metadata:
     #--------------Get and extract data for full plastome from GenBank --------------------# 
     #--- Here, it will extract data from GenBank and find full plastome assembly only -----# 
     # The parts has: 
-    #   1) a bromeliaceae_assembled_plastome_GenBank_lst.txt, containing all GenBank Accession ID for full plastome assemblies
-    #   2) a bromeliaceae_plastome_metadata.tsv, containing metadata for the GenBank Accessions downloaded 
-    #   3) a Brod_complete_plastome.tsv, which only contains the accessions with "chloroplast, complete genome" 
+    #   1) a $group_assembled_plastome_GenBank_lst.txt, containing all GenBank Accession ID for full plastome assemblies
+    #   2) a $group_plastome_metadata.tsv, containing metadata for the GenBank Accessions downloaded 
+    #   3) a $group_complete_plastome.tsv, which only contains the accessions with "chloroplast, complete genome" 
     #   4) a full_plastome_sp_counts.tsv, which contain the species name and the number of counts 
 
-    current_dataset = "Full Plastome"
+    current_dataset = "FullPlastome"
     print("#--------------------------------------#")
     print(f"Processing {current_dataset}:")
 
     patterns = ["chloroplast, complete genome"] # Only extract the accession with "chloroplast, complete genome" in its title
     column_name = "Title"
-    fullplastome_lst = os.path.join(full_plastome_dir , "Brod_complete_plastome.tsv")
-    utilities.extract_accessions(os.path.join(full_plastome_dir,"bromeliaceae_plastome_metadata.tsv"), fullplastome_lst, patterns, column_name) # Only extract complete chloroplast genome
+    fullplastome_lst = os.path.join(full_plastome_dir , f"{group}_complete_plastome.tsv")
+    utilities.extract_accessions(os.path.join(full_plastome_dir,f"{group}_plastome_metadata.tsv"), fullplastome_lst, patterns, column_name) # Only extract complete chloroplast genome
     print(f"Assemblies of {current_dataset} accessions are extracted to {fullplastome_lst}, containing accessions named with {patterns}")
 
     # Find num of unique species and counts for each sp: 
@@ -121,8 +122,8 @@ if args.process_metadata:
     #---------------- Get and extract data for raw data from SRA -----------------------# 
     #------------- Here, it will extract data from SRA and find WGS only -------------# 
     # This part has: 
-    #   1) a Metadata file called bromeliaceae_wgs_metadata.csv, containing all srr runs meeting the search criteria listed in data_download.sh 
-    #   2) Brod_wgs.tsv, which contains all accession sequenced by WGS 
+    #   1) a Metadata file called $group_wgs_metadata.csv, containing all srr runs meeting the search criteria listed in data_download.sh 
+    #   2) ${group}_wgs.tsv, which contains all accession sequenced by WGS 
     #   3) wgs_sp_counts.tsv --> Unique species + number of counts
     #   4) Generate two comparison files in data_dir 
     current_dataset = "WGS"
@@ -131,8 +132,8 @@ if args.process_metadata:
 
     patterns = ["WGS"] # case_sensitive
     column_name = "LibraryStrategy" # Only select "wgs" from LibraryStrategy 
-    wgs_lst = os.path.join(wgs_dir, "Brod_wgs.tsv")
-    utilities.extract_accessions(os.path.join(wgs_dir,"bromeliaceae_wgs_metadata.csv"), wgs_lst, patterns, column_name)
+    wgs_lst = os.path.join(wgs_dir, f"{group}_wgs.tsv")
+    utilities.extract_accessions(os.path.join(wgs_dir,f"{group}_wgs_metadata.csv"), wgs_lst, patterns, column_name)
     print(f"{current_dataset} accessions are extracted to {wgs_lst}, containing accessions named with {patterns}")
 
     # Count per sp: 
@@ -144,7 +145,7 @@ if args.process_metadata:
 
     utilities.count_genera(WGScount_dic, current_dataset)
 
-    dataset_to_be_compared="Full Plastome"
+    dataset_to_be_compared="FullPlastome"
     print(f"Comparing species present between {current_dataset} and {dataset_to_be_compared}")
     # Now, what are some species that have a overlap with the full plastome assembly dataset? 
     in_wgs_compared_to_pl, in_pl_compared_to_wgs = utilities.compare_unique_species_btw2dataset(wgs_lst, fullplastome_lst, "ScientificName", "Organism", current_dataset, dataset_to_be_compared, data_dir) # see utilities 
@@ -152,18 +153,18 @@ if args.process_metadata:
     #--------------Get and extract data for raw data from SRA --------------------# 
     #------------- Here, it will extract data from SRA and find Target Capture only -------------# 
     # This part has: 
-    #   1) bromeliaceae_target_capture_metadata.csv, metadata from SRA
-    #   2) Brod_target_capture.tsv, only accession with TargetCapture
+    #   1) $group_target_capture_metadata.csv, metadata from SRA
+    #   2) $group_target_capture.tsv, only accession with TargetCapture
     #   3) TargetCapure_sp_counts.tsv, containing unique species + counts 
     #   4) Generates two comparison files in data_dir
-    current_dataset = "Target Capture"
+    current_dataset = "TargetCapture"
     print("#--------------------------------------#")
     print(f"Processing {current_dataset}:")
 
     patterns = ["Targeted-Capture"] 
     column_name = "LibraryStrategy" # Only extract target capture 
-    targetCap_lst = os.path.join(targetCap_dir, "Brod_target_capture.tsv")
-    utilities.extract_accessions(os.path.join(targetCap_dir,"bromeliaceae_target_capture_metadata.csv"), targetCap_lst, patterns, column_name)
+    targetCap_lst = os.path.join(targetCap_dir, f"{group}_target_capture.tsv")
+    utilities.extract_accessions(os.path.join(targetCap_dir,f"{group}_target_capture_metadata.csv"), targetCap_lst, patterns, column_name)
     print(f"{current_dataset} accessions are extracted to {targetCap_lst}, containing accessions named with {patterns}")
 
     targetCap_spCount = utilities.count_unique_species(targetCap_lst, "ScientificName")
@@ -190,10 +191,6 @@ if args.process_metadata:
     
     print(f"Done with processing metadata. Check the out.log file in {data_dir}") 
 
-# Output to a log file 
-sys.stdout = sys.__stdout__
-log_file.close()
-
 #---------------- Download real data based on selectopn made above -----------------------# 
 # For WGS and Target Capture, let's extract the accessions of species not present in Full Plastome dataset 
 # Because full plastome dataset contains reference plastome genomes, which will be the primary dataset to be used 
@@ -202,6 +199,7 @@ log_file.close()
 # Download plastome assemblies if --plastome_assemblies_download 
 if args.plastome_assemblies_download: 
 
+    os.makedirs(pl_output_path, exist_ok=True)
     print("Starting download plastome assemblies from GenBank...")
     accession_fullplastome = os.path.join(full_plastome_dir, "accession_fullplastome.txt")
     pl_acc_list = utilities.find_accessions(fullplastome_lst, "AccessionVersion")
@@ -219,16 +217,19 @@ if args.plastome_assemblies_download:
 else: 
     print("Skipped downloading plastome assemblies from GenBank")
 
-if args.wgs_rawdata_download: 
 
+# To download from SRA, specify the executable path: 
+executable_path = os.path.join(current_dir, "executables")
+prefetch = os.path.join(executable_path, "prefetch")
+fasterq_dump = os.path.join(executable_path, "fasterq-dump")
+
+if args.wgs_rawdata_download: # download wgs rawreads from SRA
     print("Starting downloading WGS rawdata from SRA...")
-    # Select all accessions with sp in WGS not in Full Plastome
-    In_wgs_NotIn_FullPlas = os.path.join(data_dir, "Sp_InWGS_NotInFull Plastome.csv")
-    wgs_run_lst = utilities.find_accessions(In_wgs_NotIn_FullPlas, "Run") 
+    os.makedirs(wgs_output_path, exist_ok=True)
 
-    executable_path = os.path.join(current_dir, "executables")
-    prefetch = os.path.join(executable_path, "prefetch")
-    fasterq_dump = os.path.join(executable_path, "fasterq-dump")
+    # Select all accessions with sp in WGS not in Full Plastome
+    In_wgs_NotIn_FullPlas = os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv")
+    wgs_run_lst = utilities.find_accessions(In_wgs_NotIn_FullPlas, "Run") 
 
     for wgs_run in wgs_run_lst: 
         if wgs_run.startswith("SRR"):  # Only download runs starting with SRR
@@ -244,16 +245,29 @@ if args.wgs_rawdata_download:
 else: 
     print("Skipped downloading WGS rawdata from SRA")
 
+# Output to a log file 
+sys.stdout = sys.__stdout__
+log_file.close()
 
-if args.target_capture_download: 
-    # Download Target Capture raw reads: 
+if args.target_capture_download:  # Download Target Capture raw reads 
     print("Starting downloading Target Capture rawdata from SRA...")
+    os.makedirs(tc_output_path, exist_ok=True)
     # # Select all accessions with sp in TC but not in Full Plastome
     
-    In_wgs_NotIn_TC = os.path.join(data_dir, "Sp_InTC_NotInFull Plastome.csv")
-    utilities.find_accessions(In_wgs_NotIn_TC, "AccessionVersion") 
+    In_TC_NotIn_FullPlas = os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv")
+    tc_run_lst = utilities.find_accessions(In_TC_NotIn_FullPlas, "Run") 
 
-    
+    for tc_run in tc_run_lst: 
+        if tc_run.startswith("SRR"):  # Only download runs starting with SRR
+            subprocess.run([f"{prefetch} -O {targetCap_dir} {tc_run}"], shell=True, check=True) # download sra files 
+            input_sra_file = os.path.join(targetCap_dir, tc_run, f"{tc_run}.sra")
+            subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
+            mv_command = f"mv {tc_run}_1.fastq {tc_run}_2.fastq {tc_output_path}"
+            subprocess.run(mv_command, shell=True, check=True) # Move the sra files to the tc output dir 
+            # temp_dir = os.path.join()---> write the path to srr output
+            temp_dir = os.path.join(targetCap_dir, "SRR*")
+            rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
+            subprocess.run(rm_command,shell=True, check=True)
 
 else: 
     print("Skipped downloading target capture rawdata from SRA" )
