@@ -24,10 +24,13 @@ xtract -pattern DocumentSummary -element AccessionVersion,Title,CreateDate,Slen,
 ) > "$FullPlasData/${group}_plastome_metadata.tsv"
 
 #--------------------- Download WGS dataset from SRA --------------------# 
-esearch -db sra -query "$group[Organism] AND ("Whole Genome" OR WGS OR "Genome Skimming")" | efetch -format runinfo > $wgsData/${group}_wgs_metadata.csv # note here .cvs 
+esearch -db sra -query "$group[Organism] AND (\"Whole Genome\" OR WGS OR \"Genome Skimming\")" | \
+efetch -format runinfo > "$wgsData/${group}_wgs_metadata.csv"
 
 #--------------------- Download Target Capture dataset from SRA --------------------# 
-esearch -db sra -query "$group[Organism] AND ("Target Enrichment" OR "Hybrid Selection" OR "Capture")" | efetch -format runinfo > $TargetCapDate/${group}_target_capture_metadata.csv
+esearch -db sra -query "$group[Organism] AND (\"Target Enrichment\" OR \"Hybrid Selection\" OR \"Capture\")" | \
+efetch -format runinfo > "$TargetCapDate/${group}_target_capture_metadata.csv"
+
 
 
 

@@ -8,6 +8,7 @@ count_unique_species: count the number of species in a given column in a given d
 import pandas as pd
 from collections import defaultdict # make a mutable dic
 import os
+import sys
 
 def get_delimiter(input_file):
     """
@@ -116,13 +117,11 @@ def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_nam
         Args only used for printing results: 
         current_dataset (str): A string to specifying the name for the current dataset
         dataset_to_be_compared (str): A string to specidying the name for the dataset to be compared 
-    
     Return: 
         Output results in terminal 
         set(only_in_set1): Set for species only in current_dataset 
         set(only_in_set2): Set for species only in the dataset to be compared 
         Wirte results into two files 
-
     """
     delimiter1 = get_delimiter(input1) 
     delimiter2 = get_delimiter(input2)
@@ -161,6 +160,48 @@ def find_accessions(input_file, column_name):
     delimiter = get_delimiter(input_file)
     df = pd.read_csv(input_file, sep=delimiter, header=0)
     return df[column_name].tolist()
+
+
+def check_metadata_files(data_dir, group, args):
+    """
+    Check if metadata and species selection files exist before processing or downloading data.
+    Args: 
+    data_dir[str]: Dir where metadata and species selection files are stored.
+    group[str]: Organism group name.
+    args[argparse.Namespace]: Parsed command-line arguments.
+    Return: 
+    Exits the script if required metadata files or species selection files are missing.
+    """
+
+    metadata_files = [ # metadata files to check 
+        os.path.join(data_dir, "full_plastome", f"{group}_plastome_metadata.tsv"),
+        os.path.join(data_dir, "wgs", f"{group}_wgs_metadata.csv"),
+        os.path.join(data_dir, "Target_Capture", f"{group}_target_capture_metadata.csv")
+    ]
+    species_selection_files = [ # processed metadata files to check 
+        os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv"),
+        os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv")
+    ]
+
+    if args.process_metadata and not args.metadata_download: # If metadata is downloaded 
+        missing_metadata = [f for f in metadata_files if not os.path.exists(f)]
+        if missing_metadata:
+            print("OHHH NO! Metadata processing is enabled, but required metadata files are missing!")
+            print("Run the script with `--metadata_download` first to retrieve the required metadata.")
+            for file in missing_metadata:
+                print(f"Missing --> {file}")
+            sys.exit(0) 
+
+    if (args.target_capture_download or args.wgs_rawdata_download): # If the species selection files are missing 
+        missing_species_files = [f for f in species_selection_files if not os.path.exists(f)]
+        if missing_species_files:
+            print("OHHH NOOO! Metadata download failed. The following files were not created:")
+            print("Run the script with `--metadata_download` or `--process_metadata` first to retrieve the required metadata.")
+            for file in missing_species_files:
+                print(f"Missing --> {file}")
+            sys.exit(0) 
+
+    print("All required files are available. Proceeding with processing...")
 
 
 

@@ -84,7 +84,7 @@ print(f"GetData.py script is running on {date_info}")
 # Download meta dataset first if metadata_download is specified 
 group = args.organism_group 
 if args.metadata_download: 
-    print("Enable downloading META data for full plastome, WGS, and Target Capture")
+    print(f"Enable downloading META data for full plastome, WGS, and Target Capture for {group}")
     subprocess.run(["./scripts/metadata_download.sh", full_plastome_dir, wgs_dir, targetCap_dir, group], capture_output=True, text=True)
 else: 
     print("Skipped downloading meta data, since --metadata_download not specified")
@@ -97,7 +97,7 @@ if args.process_metadata:
     #   1) a $group_assembled_plastome_GenBank_lst.txt, containing all GenBank Accession ID for full plastome assemblies
     #   2) a $group_plastome_metadata.tsv, containing metadata for the GenBank Accessions downloaded 
     #   3) a $group_complete_plastome.tsv, which only contains the accessions with "chloroplast, complete genome" 
-    #   4) a full_plastome_sp_counts.tsv, which contain the species name and the number of counts 
+    #   4) a $group_full_plastome_sp_counts.tsv, which contain the species name and the number of counts 
 
     current_dataset = "FullPlastome"
     print("#--------------------------------------#")
@@ -111,7 +111,7 @@ if args.process_metadata:
 
     # Find num of unique species and counts for each sp: 
     fullplastome_spCount = utilities.count_unique_species(fullplastome_lst, "Organism")
-    fullplastome_sp_counts = os.path.join(full_plastome_dir, "full_plastome_sp_counts.tsv")
+    fullplastome_sp_counts = os.path.join(full_plastome_dir, f"{group}_full_plastome_sp_counts.tsv")
     FPcount_dic = utilities.count_occurrence(fullplastome_lst, fullplastome_sp_counts, "Organism")
     print(f"Species and counts are written to {fullplastome_sp_counts}")
     print("There are ", fullplastome_spCount, f" unique species in the {current_dataset} dataset")
@@ -123,8 +123,8 @@ if args.process_metadata:
     #------------- Here, it will extract data from SRA and find WGS only -------------# 
     # This part has: 
     #   1) a Metadata file called $group_wgs_metadata.csv, containing all srr runs meeting the search criteria listed in data_download.sh 
-    #   2) ${group}_wgs.tsv, which contains all accession sequenced by WGS 
-    #   3) wgs_sp_counts.tsv --> Unique species + number of counts
+    #   2) $group_wgs.tsv, which contains all accession sequenced by WGS 
+    #   3) $group_wgs_sp_counts.tsv --> Unique species + number of counts
     #   4) Generate two comparison files in data_dir 
     current_dataset = "WGS"
     print("#--------------------------------------#")
@@ -138,7 +138,7 @@ if args.process_metadata:
 
     # Count per sp: 
     wgs_spCount = utilities.count_unique_species(wgs_lst, "ScientificName")
-    wgs_sp_counts = os.path.join(wgs_dir, "wgs_sp_counts.tsv")
+    wgs_sp_counts = os.path.join(wgs_dir, f"{group}_wgs_sp_counts.tsv")
     WGScount_dic = utilities.count_occurrence(wgs_lst, wgs_sp_counts, "ScientificName") 
     print(f"Species and counts are written to {wgs_sp_counts}")
     print("There are ", wgs_spCount, f" unique species in the {current_dataset} dataset") 
@@ -155,7 +155,7 @@ if args.process_metadata:
     # This part has: 
     #   1) $group_target_capture_metadata.csv, metadata from SRA
     #   2) $group_target_capture.tsv, only accession with TargetCapture
-    #   3) TargetCapure_sp_counts.tsv, containing unique species + counts 
+    #   3) $group_TargetCapure_sp_counts.tsv, containing unique species + counts 
     #   4) Generates two comparison files in data_dir
     current_dataset = "TargetCapture"
     print("#--------------------------------------#")
@@ -168,7 +168,7 @@ if args.process_metadata:
     print(f"{current_dataset} accessions are extracted to {targetCap_lst}, containing accessions named with {patterns}")
 
     targetCap_spCount = utilities.count_unique_species(targetCap_lst, "ScientificName")
-    targetCap_sp_counts = os.path.join(targetCap_dir, "TargetCapure_sp_counts.tsv")
+    targetCap_sp_counts = os.path.join(targetCap_dir, f"{group}_TargetCapure_sp_counts.tsv")
     TargetCap_count_dic = utilities.count_occurrence(targetCap_lst, targetCap_sp_counts, "ScientificName")
     print(f"Species and counts are written to {targetCap_sp_counts}")
     print("There are ", targetCap_spCount, f" unique species in the {current_dataset} dataset") 
