@@ -13,9 +13,12 @@ import shutil # trasport files between different system,m
 # Set up arguments 
 parser = argparse.ArgumentParser(description="Script to download and process data.")
 parser.add_argument("--metadata_download", action="store_true", help="Enable metadata dataset download.")
-parser.add_argument("--rawdata_download", action="store_true", help="Enable rawdataset download.")
+parser.add_argument("--plastome_assemblies_download", action="store_true", help="Enable downloading plastome assemblies from GenBank.")
+parser.add_argument("--target_capture_download", action="store_true", help="Enable downloading target capture rawdata from SRA.")
+parser.add_argument("--wgs_rawdata_download", action="store_true", help="Enable downloading wgs rawdata from SRA.")
 parser.add_argument("--output_dir", type = str, default=str(Path.cwd()), help="Specify the output directory (default: current working directory).")
 parser.add_argument("--date", type = str, default=None, help="Date to run the code. Important because online dataset are date-sensitive")
+parser.add_argument("--overwrite_log", action="store_true", help="Overwrite existing log file instead of appending.")
 args = parser.parse_args()
 
 date_info = args.date if args.date else datetime.now().strftime("%Y-%m-%d") # If date not specified, get the date from the system 
@@ -41,7 +44,9 @@ os.makedirs(pl_output_path, exist_ok=True)
 os.makedirs(wgs_output_path, exist_ok=True)
 os.makedirs(tc_output_path, exist_ok=True)
 
-log_file = open(log_file, "w")
+# If --overwrite_log, then overwrite log file, if not, appending log file to a currently existing log file 
+log_mode = "w" if args.overwrite_log else "a" 
+log_file = open(log_file, log_mode)
 sys.stdout = log_file # save print out to a log file 
 
 print(f"GetData.py script is running on {date_info}") 
@@ -154,7 +159,7 @@ for species in in_wgs_compared_to_tc_pl:
 # Output to a log file 
 sys.stdout = sys.__stdout__
 log_file.close()
-print(f"Done. Check the out.log file in {data_dir}")
+print(f"Done with processing metadata. Check the out.log file in {data_dir}")
 
 #---------------- Download real data based on selectopn made above -----------------------# 
 # For WGS and Target Capture, let's extract the accessions of species not present in Full Plastome dataset 
@@ -163,7 +168,7 @@ print(f"Done. Check the out.log file in {data_dir}")
 
 
 # Download raw data if downloading raw data is specified 
-if args.rawdata_download: 
+if args.plastome_assemblies_download: 
 
     # Download full plastome assemblies: 
     accession_fullplastome = os.path.join(full_plastome_dir, "accession_fullplastome.txt")
@@ -179,7 +184,10 @@ if args.rawdata_download:
         subprocess.run(download_command, shell=True, check=True) # download fasta files 
         subprocess.run(mv_command, shell=True, check=True)
         print(f"Downloaded and moved {output_fasta} into {pl_output_path}")
+else: 
+    print("Skipped downloading plastome assemblies from GenBank")
 
+if args.wgs_rawdata_download: 
     # # Download WGS raw reads
     # # Select all accessions with sp in WGS not in Full Plastome
     In_wgs_NotIn_FullPlas = os.path.join(data_dir, "Sp_InWGS_NotInFull Plastome.csv")
@@ -187,23 +195,27 @@ if args.rawdata_download:
 
     executable_path = os.path.join(current_dir, "executables")
     prefetch = os.path.join(executable_path, "prefetch")
+    fasterq_dump = os.path.join(executable_path, "fasterq-dump")
 
     for wgs_run in wgs_run_lst: 
-        subprocess.run([f"{prefetch}", wgs_run], check=True)
-        # temp_dir = os.path.join()---> write the path to srr output 
+        subprocess.run([f"{prefetch} -O {wgs_dir}", wgs_run], check=True)
+        input_sra_file = os.join.path(wgs_dir, "{wgs_run}.sra")
+        subprocess.run([f"{fasterq_dump}", input_sra_file], check=True) 
+        # temp_dir = os.path.join()---> write the path to srr output
+else: 
+    print("Skipped downloading WGS rawdata from SRA")
 
 
-
-
-
+if args.target_capture_download: 
     # # Download Target Capture raw reads: 
     # # Select all accessions with sp in TC but not in Full Plastome
     # In_wgs_NotIn_TC = os.path.join(data_dir, "Sp_InTC_NotInFull Plastome.csv")
     # utilities.find_accessions(In_wgs_NotIn_TC, "AccessionVersion") 
 
-else: 
-    print("Skipped downloading raw data, since --rawdata_download not specified")
+    print("will work on this later")
 
+else: 
+    print("Skipped downloading target capture rawdata from SRA" )
 
 
 
