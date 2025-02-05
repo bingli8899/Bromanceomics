@@ -31,11 +31,13 @@ The core Python script for this workflow is **[`scripts/GetData.py`](scripts/Get
 Example Usage: 
 To run a specific step, use the corresponding argument. Example:
 ```bash
-python scripts/GetData.py --metadata_download # This only allows for downloading metadata 
+python scripts/GetData.py --metadata_download --organism_group Bromeliaceae # This only allows for downloading metadata 
 ```
+Note that, to enable "-plastome_assemblies_download", "--wgs_rawdata_download", "--target_capture_download". The code should be run before to download and process metadata. 
+
 To download metadata, process it, and retrieve all selected accessions, run:
 ```bash
-python scripts/GetData.py --metadata_download --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH --overwrite_log
+python scripts/GetData.py --metadata_download --organism_group Bromeliaceae --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH --overwrite_log
 ```
 
 
