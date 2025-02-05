@@ -55,7 +55,7 @@ os.makedirs(data_dir, exist_ok=True)
 os.makedirs(full_plastome_dir, exist_ok=True) 
 os.makedirs(wgs_dir, exist_ok=True) 
 os.makedirs(targetCap_dir, exist_ok = True)
-utilities.check_metadata_files(data_dir, args.organism_group, args) # Check if required data pre-existing  
+utilities.check_data_files(data_dir, args.organism_group, args) # Check if required data pre-existing  
 
 # Start writing log file 
 used_args = {

@@ -162,9 +162,9 @@ def find_accessions(input_file, column_name):
     return df[column_name].tolist()
 
 
-def check_metadata_files(data_dir, group, args):
+def check_data_files(data_dir, group, args):
     """
-    Check if metadata and species selection files exist before processing or downloading data.
+    Check if needed files exist before processing or downloading data.
     Args: 
     data_dir[str]: Dir where metadata and species selection files are stored.
     group[str]: Organism group name.
@@ -179,18 +179,19 @@ def check_metadata_files(data_dir, group, args):
         os.path.join(data_dir, "Target_Capture", f"{group}_target_capture_metadata.csv")
     ]
     if args.process_metadata and not args.metadata_download:
-        missing_path = [f for f in metadata_files if not os.path.exists(f)]
-        print_missing_files(missing_path)
+        missing_paths = [f for f in metadata_files if not os.path.exists(f)]
+        for path in missing_paths: 
+            print_missing_files(path)
 
     if args.target_capture_download: 
-        path = os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv"),
+        path = os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv")
         print_missing_files(path)
 
     if args.wgs_rawdata_download: 
-        path = os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv"),
+        path = os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv")
         print_missing_files(path)
     
-    if args.plastome_assemblies_downloads: 
+    if args.plastome_assemblies_download: 
         path =  os.path.join(data_dir, "full_plastome", f"{group}_complete_plastome.tsv") 
         print_missing_files(path)
 
