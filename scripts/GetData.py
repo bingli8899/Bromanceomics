@@ -51,11 +51,11 @@ pl_output_path = os.path.join(output_path, "Plastome_Assemblies")
 wgs_output_path = os.path.join(output_path, "WGS_RawReads")
 tc_output_path = os.path.join(output_path, "TargetCap_RawRreads")
 
-# Create paths 
 os.makedirs(data_dir, exist_ok=True) 
 os.makedirs(full_plastome_dir, exist_ok=True) 
 os.makedirs(wgs_dir, exist_ok=True) 
 os.makedirs(targetCap_dir, exist_ok = True)
+utilities.check_metadata_files(data_dir, args.organism_group, args) # Check if required data pre-existing  
 
 # Start writing log file 
 used_args = {

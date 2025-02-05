@@ -178,31 +178,33 @@ def check_metadata_files(data_dir, group, args):
         os.path.join(data_dir, "wgs", f"{group}_wgs_metadata.csv"),
         os.path.join(data_dir, "Target_Capture", f"{group}_target_capture_metadata.csv")
     ]
-    species_selection_files = [ # processed metadata files to check 
-        os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv"),
-        os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv")
-    ]
+    if args.process_metadata and not args.metadata_download:
+        missing_path = [f for f in metadata_files if not os.path.exists(f)]
+        print_missing_files(missing_path)
 
-    if args.process_metadata and not args.metadata_download: # If metadata is downloaded 
-        missing_metadata = [f for f in metadata_files if not os.path.exists(f)]
-        if missing_metadata:
-            print("OHHH NO! Metadata processing is enabled, but required metadata files are missing!")
-            print("Run the script with `--metadata_download` first to retrieve the required metadata.")
-            for file in missing_metadata:
-                print(f"Missing --> {file}")
-            sys.exit(0) 
+    if args.target_capture_download: 
+        path = os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv"),
+        print_missing_files(path)
 
-    if (args.target_capture_download or args.wgs_rawdata_download): # If the species selection files are missing 
-        missing_species_files = [f for f in species_selection_files if not os.path.exists(f)]
-        if missing_species_files:
-            print("OHHH NOOO! Metadata download failed. The following files were not created:")
-            print("Run the script with `--metadata_download` or `--process_metadata` first to retrieve the required metadata.")
-            for file in missing_species_files:
-                print(f"Missing --> {file}")
-            sys.exit(0) 
+    if args.wgs_rawdata_download: 
+        path = os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv"),
+        print_missing_files(path)
+    
+    if args.plastome_assemblies_downloads: 
+        path =  os.path.join(data_dir, "full_plastome", f"{group}_complete_plastome.tsv") 
+        print_missing_files(path)
 
     print("All required files are available. Proceeding with processing...")
 
+def print_missing_files(path): 
+    """
+    Print and exit the script without error if the input file is missing
+    """
+    if not os.path.exists(path):
+        print("OHHH NOOO! Metadata download failed. The following files were not created:")
+        print("Run the script with `--metadata_download` or `--process_metadata` first to retrieve the required metadata.")
+        print(f"Missing --> {path}")
+        sys.exit(0) 
 
 
 
