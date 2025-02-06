@@ -37,9 +37,15 @@ Note that, to enable "-plastome_assemblies_download", "--wgs_rawdata_download", 
 
 To download metadata, process it, and retrieve all selected accessions, run:
 ```bash
-python scripts/GetData.py --metadata_download --organism_group Bromeliaceae --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH/TO/OUTPUT --overwrite_log 
+python scripts/GetData.py --metadata_download --organism_group TAXA --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH/TO/OUTPUT --overwrite_log 
 ```
 The above code will generates out.log file in the directory running the code, and download data from GenBank and SRA to the PATH/TO/OUTPUT. 
+
+The code could be run with individual step. For example, if the user only wants to download WGS data for the organism group, assuming metadata have been downloaded and processed before: 
+```bash 
+python scripts/GetData.py --organism_group TAXA --wgs_rawdata_download --output_dir PATH/TO/OUTPUT
+```
+For the Bromeliaceae project, metadata was downloaded on Feb 5 2025 with "--organism_group Bromeliaceae". 
 
 
 

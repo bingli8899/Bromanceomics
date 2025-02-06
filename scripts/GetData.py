@@ -242,7 +242,7 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
             srr_r1 = os.path.join(current_dir, f"{wgs_run}_1.fastq")
             srr_r2 = os.path.join(current_dir, f"{wgs_run}_2.fastq")
             if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
-                mv_command = f"mv {srr_r1} {srr_r2} {wgs_output_path}"
+                mv_command = f"mv -f {srr_r1} {srr_r2} {wgs_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
             else: # Some files might not be named as SRRID_1 and SRRID_2
                 srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
@@ -277,7 +277,7 @@ if args.target_capture_download:  # Download Target Capture raw reads
             srr_r1 = os.path.join(current_dir, f"{tc_run}_1.fastq")
             srr_r2 = os.path.join(current_dir, f"{tc_run}_2.fastq")
             if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
-                mv_command = f"mv {srr_r1} {srr_r2} {tc_output_path}"
+                mv_command = f"mv -f {srr_r1} {srr_r2} {tc_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
             else: # Some files might not be named as SRRID_1 and SRRID_2
                 srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(tc_run)] 
@@ -286,8 +286,9 @@ if args.target_capture_download:  # Download Target Capture raw reads
                     src_path = os.path.join(current_dir, f.name)
                     dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
                     mv_command = f"mv {src_path} {dest_path}"
-                    id += 1 
                     subprocess.run(mv_command, shell=True, check=True)
+                    id += 1 
+                    
             # temp_dir = os.path.join()---> write the path to srr output
             temp_dir = os.path.join(targetCap_dir, "SRR*")
             rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
