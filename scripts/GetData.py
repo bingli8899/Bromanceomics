@@ -248,7 +248,6 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
             else: # Some files might not be named as SRRID_1 and SRRID_2
                 srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
                 id = 0 # assume unknown number of such files
-                
                 if not srr_files: # check if srr_files exists 
                     print(f"No resulting files for {wgs_run}, skipped") 
                 else: 

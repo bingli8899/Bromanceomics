@@ -33,13 +33,6 @@ bwa mem -t 4 $REFERENCE $ASSEMBLED > ${OUTPUT_PREFIX}.sam # map reads to referen
 samtools view -bS ${OUTPUT_PREFIX}.sam | samtools sort -o ${OUTPUT_PREFIX}.sorted.bam 
 samtools index ${OUTPUT_PREFIX}.sorted.bam # Convert SAM to BAM, sort, and index 
 
-# # Identify high mismatch regions at sequence ends
-# python detect_mismatches.py ${OUTPUT_PREFIX}.sorted.bam $REFERENCE > mismatches.txt
-
-# # Trim sequences based on mismatch results
-# python trim_sequences.py ${OUTPUT_PREFIX}.sorted.bam mismatches.txt > ${OUTPUT_PREFIX}.trimmed.bam
-# samtools index ${OUTPUT_PREFIX}.trimmed.bam
-
 # Determine coverage and generate consensus sequence
 if [ "$CONSENSUS_TYPE" == "majority" ]; then
      bcftools mpileup -Ou -f $REFERENCE ${OUTPUT_PREFIX}.trimmed.bam | \
@@ -50,5 +43,3 @@ elif ["$CONSENSUS_TYPE" == "majority"]; then
      bcftools call -Ou -mv | bcftools norm -f $REFERENCE -o ${OUTPUT_PREFIX}.vcf
      bcftools consensus -f $REFERENCE -o ${OUTPUT_PREFIX}.fasta ${OUTPUT_PREFIX}.vcf
 fi
-# Replace missing data with 'N' or '--'
-# sed -i 's/[.]/N/g' ${OUTPUT_PREFIX}.fasta

@@ -206,6 +206,7 @@ def print_missing_files(path):
         print("Run the script with `--metadata_download` or `--process_metadata` first to retrieve the required metadata.")
         print(f"Missing --> {path}")
         sys.exit(0) 
+        
 
 
 
