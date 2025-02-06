@@ -239,8 +239,8 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
             subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
             
             # Move the sra files to the wgs output dir: 
-            srr_r1 = f"{wgs_run}_1.fastq"
-            srr_r2 = f"{wgs_run}_2.fastq"
+            srr_r1 = os.path.join(current_dir, f"{wgs_run}_1.fastq")
+            srr_r2 = os.path.join(current_dir, f"{wgs_run}_2.fastq")
             if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
                 mv_command = f"mv {srr_r1} {srr_r2} {wgs_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
@@ -274,8 +274,8 @@ if args.target_capture_download:  # Download Target Capture raw reads
             input_sra_file = os.path.join(targetCap_dir, tc_run, f"{tc_run}.sra")
             subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
 
-            srr_r1 = f"{tc_run}_1.fastq"
-            srr_r2 = f"{tc_run}_2.fastq"
+            srr_r1 = os.path.join(current_dir, f"{tc_run}_1.fastq")
+            srr_r2 = os.path.join(current_dir, f"{tc_run}_2.fastq")
             if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
                 mv_command = f"mv {srr_r1} {srr_r2} {tc_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
