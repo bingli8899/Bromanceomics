@@ -244,15 +244,21 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
             if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
                 mv_command = f"mv -f {srr_r1} {srr_r2} {wgs_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
+                print(f"finish downloading pair end data for {wgs_run} and saving to specified dir")
             else: # Some files might not be named as SRRID_1 and SRRID_2
                 srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
                 id = 0 # assume unknown number of such files
-                for f in srr_files: 
-                    src_path = os.path.join(current_dir, f.name)
-                    dest_path = os.path.join(wgs_dir, f"{wgs_run}_NonPairRuns_{id}.fastq")
-                    move_command = f"mv {src_path} {dest_path}"
-                    subprocess.run(mv_command, shell=True, check=True)
-                    id += 1     
+                
+                if not srr_files: # check if srr_files exists 
+                    print(f"No resulting files for {wgs_run}, skipped") 
+                else: 
+                    for f in srr_files: 
+                        src_path = os.path.join(current_dir, f.name)
+                        dest_path = os.path.join(wgs_dir, f"{wgs_run}_NonPairRuns_{id}.fastq")
+                        mv_command = f"mv {src_path} {dest_path}"
+                        subprocess.run(mv_command, shell=True, check=True)
+                        id += 1  
+
             # temp_dir = os.path.join()---> write the path to srr output
             temp_dir = os.path.join(wgs_dir, "SRR*")
             rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
@@ -279,15 +285,19 @@ if args.target_capture_download:  # Download Target Capture raw reads
             if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
                 mv_command = f"mv -f {srr_r1} {srr_r2} {tc_output_path}"
                 subprocess.run(mv_command, shell=True, check=True)
+                print(f"finish downloading pair end data for {tc_run} and saving to specified dir")
             else: # Some files might not be named as SRRID_1 and SRRID_2
                 srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(tc_run)] 
                 id = 0
-                for f in srr_files: 
-                    src_path = os.path.join(current_dir, f.name)
-                    dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
-                    mv_command = f"mv {src_path} {dest_path}"
-                    subprocess.run(mv_command, shell=True, check=True)
-                    id += 1 
+                if not srr_files: 
+                    print(f"No resulting files for {tc_run}, skipped") 
+                else: 
+                    for f in srr_files: 
+                        src_path = os.path.join(current_dir, f.name)
+                        dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
+                        mv_command = f"mv -f {src_path} {dest_path}"
+                        subprocess.run(mv_command, shell=True, check=True)
+                        id += 1 
                     
             # temp_dir = os.path.join()---> write the path to srr output
             temp_dir = os.path.join(targetCap_dir, "SRR*")
