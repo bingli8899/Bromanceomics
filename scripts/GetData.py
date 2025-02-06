@@ -201,6 +201,7 @@ if args.plastome_assemblies_download:
 
     os.makedirs(pl_output_path, exist_ok=True)
     print("Starting download plastome assemblies from GenBank...")
+    fullplastome_lst = os.path.join(full_plastome_dir , f"{group}_complete_plastome.tsv") # Must-include. 
     accession_fullplastome = os.path.join(full_plastome_dir, "accession_fullplastome.txt")
     pl_acc_list = utilities.find_accessions(fullplastome_lst, "AccessionVersion")
 
@@ -236,18 +237,28 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
             subprocess.run([f"{prefetch} -O {wgs_dir} {wgs_run}"], shell=True, check=True) # download sra files 
             input_sra_file = os.path.join(wgs_dir, wgs_run, f"{wgs_run}.sra")
             subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
-            mv_command = f"mv {wgs_run}_1.fastq {wgs_run}_2.fastq {wgs_output_path}"
-            subprocess.run(mv_command, shell=True, check=True) # Move the sra files to the wgs output dir 
+            
+            # Move the sra files to the wgs output dir: 
+            srr_r1 = f"{wgs_run}_1.fastq"
+            srr_r2 = f"{wgs_run}_2.fastq"
+            if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
+                mv_command = f"mv {srr_r1} {srr_r2} {wgs_output_path}"
+                subprocess.run(mv_command, shell=True, check=True)
+            else: # Some files might not be named as SRRID_1 and SRRID_2
+                srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
+                id = 0 # assume unknown number of such files
+                for f in srr_files: 
+                    src_path = os.path.join(current_dir, f.name)
+                    dest_path = os.path.join(wgs_dir, f"{wgs_run}_NonPairRuns_{id}.fastq")
+                    move_command = f"mv {src_path} {dest_path}"
+                    subprocess.run(mv_command, shell=True, check=True)
+                    id += 1     
             # temp_dir = os.path.join()---> write the path to srr output
             temp_dir = os.path.join(wgs_dir, "SRR*")
             rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
             subprocess.run(rm_command,shell=True, check=True)
 else: 
     print("Skipped downloading WGS rawdata from SRA")
-
-# Output to a log file 
-sys.stdout = sys.__stdout__
-log_file.close()
 
 if args.target_capture_download:  # Download Target Capture raw reads 
     print("Starting downloading Target Capture rawdata from SRA...")
@@ -262,8 +273,21 @@ if args.target_capture_download:  # Download Target Capture raw reads
             subprocess.run([f"{prefetch} -O {targetCap_dir} {tc_run}"], shell=True, check=True) # download sra files 
             input_sra_file = os.path.join(targetCap_dir, tc_run, f"{tc_run}.sra")
             subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
-            mv_command = f"mv {tc_run}_1.fastq {tc_run}_2.fastq {tc_output_path}"
-            subprocess.run(mv_command, shell=True, check=True) # Move the sra files to the tc output dir 
+
+            srr_r1 = f"{tc_run}_1.fastq"
+            srr_r2 = f"{tc_run}_2.fastq"
+            if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
+                mv_command = f"mv {srr_r1} {srr_r2} {tc_output_path}"
+                subprocess.run(mv_command, shell=True, check=True)
+            else: # Some files might not be named as SRRID_1 and SRRID_2
+                srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(tc_run)] 
+                id = 0
+                for f in srr_files: 
+                    src_path = os.path.join(current_dir, f.name)
+                    dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
+                    mv_command = f"mv {src_path} {dest_path}"
+                    id += 1 
+                    subprocess.run(mv_command, shell=True, check=True)
             # temp_dir = os.path.join()---> write the path to srr output
             temp_dir = os.path.join(targetCap_dir, "SRR*")
             rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
@@ -272,7 +296,9 @@ if args.target_capture_download:  # Download Target Capture raw reads
 else: 
     print("Skipped downloading target capture rawdata from SRA" )
 
-
+# Output to a log file 
+sys.stdout = sys.__stdout__
+log_file.close() 
 
 
 

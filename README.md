@@ -31,14 +31,17 @@ The core Python script for this workflow is **[`scripts/GetData.py`](scripts/Get
 Example Usage: 
 To run a specific step, use the corresponding argument. Example:
 ```bash
-python scripts/GetData.py --metadata_download --organism_group Bromeliaceae # This only allows for downloading metadata 
+python scripts/GetData.py --metadata_download --organism_group Bromeliaceae --process_metadata --overwrite_log 
 ```
-Note that, to enable "-plastome_assemblies_download", "--wgs_rawdata_download", "--target_capture_download". The code should be run before to download and process metadata. 
+Note that, to enable "-plastome_assemblies_download", "--wgs_rawdata_download", "--target_capture_download". The code should be run before to download and process metadata and "--organism_group" is necessary. 
 
 To download metadata, process it, and retrieve all selected accessions, run:
 ```bash
-python scripts/GetData.py --metadata_download --organism_group Bromeliaceae --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH --overwrite_log
+python scripts/GetData.py --metadata_download --organism_group Bromeliaceae --process_metadata --plastome_assemblies_download --wgs_rawdata_download --target_capture_download --output_dir PATH/TO/OUTPUT --overwrite_log 
 ```
+The above code will generates out.log file in the directory running the code, and download data from GenBank and SRA to the PATH/TO/OUTPUT. 
+
+
 
 
 

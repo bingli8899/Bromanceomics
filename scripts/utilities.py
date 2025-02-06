@@ -97,7 +97,7 @@ def count_genera(dic, current_dataset):
         genus = key.split(" ")[0]  
         genera[genus] += count 
     sorted_genera = sorted(genera.items(), key=lambda x: x[0])
-    print(f"\n Genera Counts in ${current_dataset}\n" + "=" * 25)
+    print(f"\n Genera Counts in {current_dataset}\n" + "=" * 25)
     print(f"{'Genus':<20} {'Count':<10}")  
     print("-" * 30)
     for genus, count in sorted_genera:
