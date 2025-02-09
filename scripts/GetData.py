@@ -113,11 +113,12 @@ if args.process_metadata:
     fullplastome_spCount = utilities.count_unique_species(fullplastome_lst, "Organism")
     fullplastome_sp_counts = os.path.join(full_plastome_dir, f"{group}_full_plastome_sp_counts.tsv")
     FPcount_dic = utilities.count_occurrence(fullplastome_lst, fullplastome_sp_counts, "Organism")
+    fullplastome_genera_counts = os.path.join(full_plastome_dir, f"{group}_full_plastome_genera_counts.tsv")
     print(f"Species and counts are written to {fullplastome_sp_counts}")
     print("There are ", fullplastome_spCount, f" unique species in the {current_dataset} dataset")
 
     # Check how many genera and its corresponding counts 
-    utilities.count_genera(FPcount_dic, current_dataset)
+    utilities.count_genera(FPcount_dic, current_dataset, fullplastome_genera_counts)
 
     #---------------- Get and extract data for raw data from SRA -----------------------# 
     #------------- Here, it will extract data from SRA and find WGS only -------------# 
@@ -136,14 +137,14 @@ if args.process_metadata:
     utilities.extract_accessions(os.path.join(wgs_dir,f"{group}_wgs_metadata.csv"), wgs_lst, patterns, column_name)
     print(f"{current_dataset} accessions are extracted to {wgs_lst}, containing accessions named with {patterns}")
 
-    # Count per sp: 
+    # Count per sp and genera: 
     wgs_spCount = utilities.count_unique_species(wgs_lst, "ScientificName")
     wgs_sp_counts = os.path.join(wgs_dir, f"{group}_wgs_sp_counts.tsv")
+    wgs_genera_counts = os.path.join(wgs_dir, f"{gourp}_wgs_genera_counts.tsv")
     WGScount_dic = utilities.count_occurrence(wgs_lst, wgs_sp_counts, "ScientificName") 
     print(f"Species and counts are written to {wgs_sp_counts}")
     print("There are ", wgs_spCount, f" unique species in the {current_dataset} dataset") 
-
-    utilities.count_genera(WGScount_dic, current_dataset)
+    utilities.count_genera(WGScount_dic, current_dataset,  wgs_genera_counts)
 
     dataset_to_be_compared="FullPlastome"
     print(f"Comparing species present between {current_dataset} and {dataset_to_be_compared}")
@@ -170,10 +171,11 @@ if args.process_metadata:
     targetCap_spCount = utilities.count_unique_species(targetCap_lst, "ScientificName")
     targetCap_sp_counts = os.path.join(targetCap_dir, f"{group}_TargetCapure_sp_counts.tsv")
     TargetCap_count_dic = utilities.count_occurrence(targetCap_lst, targetCap_sp_counts, "ScientificName")
+    TargetCap_genera_counts = os.path.join(targetCap_dir, f"{group}_targetCap_genera_counts.tvs")
     print(f"Species and counts are written to {targetCap_sp_counts}")
     print("There are ", targetCap_spCount, f" unique species in the {current_dataset} dataset") 
 
-    utilities.count_genera(TargetCap_count_dic, current_dataset) 
+    utilities.count_genera(TargetCap_count_dic, current_dataset, TargetCap_genera_counts) 
 
     print(f"Comparing species present between {current_dataset} and {dataset_to_be_compared}")
     in_tc_compared_to_pl, in_pl_compared_to_tc = utilities.compare_unique_species_btw2dataset(targetCap_lst, fullplastome_lst, "ScientificName", "Organism", current_dataset, dataset_to_be_compared, data_dir) 
@@ -227,6 +229,7 @@ fasterq_dump = os.path.join(executable_path, "fasterq-dump")
 if args.wgs_rawdata_download: # download wgs rawreads from SRA
     print("Starting downloading WGS rawdata from SRA...")
     os.makedirs(wgs_output_path, exist_ok=True)
+    fail_list = []
 
     # Select all accessions with sp in WGS not in Full Plastome
     In_wgs_NotIn_FullPlas = os.path.join(data_dir, "Sp_InWGS_NotInFullPlastome.csv")
@@ -236,32 +239,44 @@ if args.wgs_rawdata_download: # download wgs rawreads from SRA
         if wgs_run.startswith("SRR"):  # Only download runs starting with SRR
             subprocess.run([f"{prefetch} -O {wgs_dir} {wgs_run}"], shell=True, check=True) # download sra files 
             input_sra_file = os.path.join(wgs_dir, wgs_run, f"{wgs_run}.sra")
-            subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
-            
-            # Move the sra files to the wgs output dir: 
-            srr_r1 = os.path.join(current_dir, f"{wgs_run}_1.fastq")
-            srr_r2 = os.path.join(current_dir, f"{wgs_run}_2.fastq")
-            if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
-                mv_command = f"mv -f {srr_r1} {srr_r2} {wgs_output_path}"
-                subprocess.run(mv_command, shell=True, check=True)
-                print(f"finish downloading pair end data for {wgs_run} and saving to specified dir")
-            else: # Some files might not be named as SRRID_1 and SRRID_2
-                srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
-                id = 0 # assume unknown number of such files
-                if not srr_files: # check if srr_files exists 
-                    print(f"No resulting files for {wgs_run}, skipped") 
-                else: 
-                    for f in srr_files: 
-                        src_path = os.path.join(current_dir, f.name)
-                        dest_path = os.path.join(wgs_dir, f"{wgs_run}_NonPairRuns_{id}.fastq")
-                        mv_command = f"mv {src_path} {dest_path}"
-                        subprocess.run(mv_command, shell=True, check=True)
-                        id += 1  
 
-            # temp_dir = os.path.join()---> write the path to srr output
-            temp_dir = os.path.join(wgs_dir, "SRR*")
-            rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
-            subprocess.run(rm_command,shell=True, check=True)
+            if os.path.exists(input_sra_file): # If file size too big, download is skipped 
+                subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
+            
+                # Move the sra files to the wgs output dir: 
+                srr_r1 = os.path.join(current_dir, f"{wgs_run}_1.fastq")
+                srr_r2 = os.path.join(current_dir, f"{wgs_run}_2.fastq")
+                if os.path.exists(srr_r1) and os.path.exists(srr_r2): 
+                    mv_command = f"mv -f {srr_r1} {srr_r2} {wgs_output_path}"
+                    subprocess.run(mv_command, shell=True, check=True)
+                    print(f"finish downloading pair end data for {wgs_run} and saving to specified dir")
+                else: # Some files might not be named as SRRID_1 and SRRID_2
+                    srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(wgs_run)]  
+                    id = 0 # assume unknown number of such files
+                    if not srr_files: # check if srr_files exists 
+                        print(f"No resulting files for {wgs_run}, skipped")
+                    else: 
+                        for f in srr_files: 
+                            src_path = os.path.join(current_dir, f.name)
+                            dest_path = os.path.join(wgs_dir, f"{wgs_run}_NonPairRuns_{id}.fastq")
+                            mv_command = f"mv -f {src_path} {dest_path}"
+                            subprocess.run(mv_command, shell=True, check=True)
+                            id += 1  
+                    
+                # temp_dir = os.path.join()---> write the path to srr output
+                temp_dir = os.path.join(wgs_dir, "SRR*")
+                rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
+                subprocess.run(rm_command,shell=True, check=True)
+            
+            else: 
+                print(f"Downloading {wgs_run} failed. Skipped")
+                fail_list.append(f"failed: {wgs_run}")
+
+    failed_srr_file = os.path.join(wgs_dir, "failed_srr.txt")
+    with open(failed_srr_file, "w") as f:
+        for entry in fail_list:
+            f.write(entry + "\n")
+
 else: 
     print("Skipped downloading WGS rawdata from SRA")
 
@@ -269,7 +284,8 @@ if args.target_capture_download:  # Download Target Capture raw reads
     print("Starting downloading Target Capture rawdata from SRA...")
     os.makedirs(tc_output_path, exist_ok=True)
     # # Select all accessions with sp in TC but not in Full Plastome
-    
+
+    fail_list = []
     In_TC_NotIn_FullPlas = os.path.join(data_dir, "Sp_InTargetCapture_NotInFullPlastome.csv")
     tc_run_lst = utilities.find_accessions(In_TC_NotIn_FullPlas, "Run") 
 
@@ -277,31 +293,42 @@ if args.target_capture_download:  # Download Target Capture raw reads
         if tc_run.startswith("SRR"):  # Only download runs starting with SRR
             subprocess.run([f"{prefetch} -O {targetCap_dir} {tc_run}"], shell=True, check=True) # download sra files 
             input_sra_file = os.path.join(targetCap_dir, tc_run, f"{tc_run}.sra")
-            subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
 
-            srr_r1 = os.path.join(current_dir, f"{tc_run}_1.fastq")
-            srr_r2 = os.path.join(current_dir, f"{tc_run}_2.fastq")
-            if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
-                mv_command = f"mv -f {srr_r1} {srr_r2} {tc_output_path}"
-                subprocess.run(mv_command, shell=True, check=True)
-                print(f"finish downloading pair end data for {tc_run} and saving to specified dir")
-            else: # Some files might not be named as SRRID_1 and SRRID_2
-                srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(tc_run)] 
-                id = 0
-                if not srr_files: 
-                    print(f"No resulting files for {tc_run}, skipped") 
-                else: 
-                    for f in srr_files: 
-                        src_path = os.path.join(current_dir, f.name)
-                        dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
-                        mv_command = f"mv -f {src_path} {dest_path}"
-                        subprocess.run(mv_command, shell=True, check=True)
-                        id += 1 
-                    
-            # temp_dir = os.path.join()---> write the path to srr output
-            temp_dir = os.path.join(targetCap_dir, "SRR*")
-            rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
-            subprocess.run(rm_command,shell=True, check=True)
+            if os.path.exists(input_sra_file): 
+                subprocess.run([f"{fasterq_dump} {input_sra_file}"], shell=True, check=True) # extract sra files to fastq
+
+                srr_r1 = os.path.join(current_dir, f"{tc_run}_1.fastq")
+                srr_r2 = os.path.join(current_dir, f"{tc_run}_2.fastq")
+                if os.path.exists(srr_r1) and os.path.exists(srr_r2):  # Move the sra files to the tc output dir 
+                    mv_command = f"mv -f {srr_r1} {srr_r2} {tc_output_path}"
+                    subprocess.run(mv_command, shell=True, check=True)
+                    print(f"finish downloading pair end data for {tc_run} and saving to specified dir")
+                else: # Some files might not be named as SRRID_1 and SRRID_2
+                    srr_files = [entry for entry in os.scandir(current_dir) if entry.is_file() and entry.name.startswith(tc_run)] 
+                    id = 0
+                    if not srr_files: 
+                        print(f"No resulting files for {tc_run}, skipped") 
+                    else: 
+                        for f in srr_files: 
+                            src_path = os.path.join(current_dir, f.name)
+                            dest_path = os.path.join(targetCap_dir, f"{tc_run}_NonPairRuns_{id}.fastq")
+                            mv_command = f"mv -f {src_path} {dest_path}"
+                            subprocess.run(mv_command, shell=True, check=True)
+                            id += 1 
+            
+                # temp_dir = os.path.join()---> write the path to srr output
+                temp_dir = os.path.join(targetCap_dir, "SRR*")
+                rm_command = f"rm -R {temp_dir}" # remove intermediate folders 
+                subprocess.run(rm_command,shell=True, check=True)
+
+            else: 
+                print(f"Downloading {tc_run} failed. Skipped")
+                fail_list.append(f"failed: {tc_run}")
+    
+    failed_srr_file = os.path.join(targetCap_dir, "failed_srr.txt")
+    with open(failed_srr_file, "w") as f:
+        for entry in fail_list:
+            f.write(entry + "\n")
 
 else: 
     print("Skipped downloading target capture rawdata from SRA" )

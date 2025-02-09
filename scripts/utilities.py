@@ -82,12 +82,13 @@ def count_occurrence(input_file, output_file, column_name):
     return dic 
 
 
-def count_genera(dic, current_dataset):
+def count_genera(dic, current_dataset, output_file):
     """
     Counts occurrences of genera from a dictionary where keys are species names.
     Args:
     - dic (dict): Dictionary where keys are species names, and values are counts.
     - current_data(str): A string specifying which dataset is running, only used for printing
+    - output_file: Output file name 
     Output:
     - Prints a formatted table of genus counts.
     """
@@ -103,6 +104,10 @@ def count_genera(dic, current_dataset):
     for genus, count in sorted_genera:
         print(f"{genus:<20} {count:<10}")  
     print("=" * 30)
+
+    df = pd.DataFrame(sorted_genera, columns=["Genus", "Count"]) 
+    df.to_csv(output_file, sep="\t", index=False)
+
 
 def compare_unique_species_btw2dataset(input1, input2, column_name_1, column_name_2, current_dataset, dataset_to_be_compared, output_path):
     """
