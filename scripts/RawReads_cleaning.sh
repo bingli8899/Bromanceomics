@@ -22,7 +22,7 @@ if [ "$DATA_TYPE" = "WGS" ]; then
         forward="${name}_R1.fastq.gz"
         reverse="${name}_R2.fastq.gz"
 
-        fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_wgs_cleaned_R1.fastq.gz" \
+        ./executables/fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_wgs_cleaned_R1.fastq.gz" \
               -I "$INPUT_DIR/$reverse" -O "$CLEANED_DIR/${name}_wgs_cleaned_R2.fastq.gz" \
               -z 4 --adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
               --adapter_sequence_r2=AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20 \
@@ -45,7 +45,7 @@ elif [ "$DATA_TYPE" = "TargetCapture" ]; then
         forward="${name}_R1.fastq.gz"
         reverse="${name}_R2.fastq.gz"
 
-        fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_tc_cleaned_R1.fastq.gz" \
+        ./executables/fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_tc_cleaned_R1.fastq.gz" \
               -I "$INPUT_DIR/$reverse" -O "$CLEANED_DIR/${name}_tc_cleaned_R2.fastq.gz" \
               -z 4 --adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
               --adapter_sequence_r2=AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20 \
