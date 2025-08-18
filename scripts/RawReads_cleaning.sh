@@ -6,58 +6,62 @@ THREADS=$2
 OUTPUT_DIR=$3
 DATA_TYPE=$4
 
-CLEANED_DIR="${OUTPUT_DIR}/cleaned_rawreads"
-FASTQC_DIR="${OUTPUT_DIR}/fastqc"
-MULTIQC_DIR="${OUTPUT_DIR}/multiqc"
-FASTP_INTER_DIR="${OUTPUT_DIR}/fastp_intermediate" 
-
-mkdir -p "$CLEANED_DIR" "$FASTQC_DIR" "$MULTIQC_DIR" "$FASTP_INTER_DIR"
+export PATH=$PATH:~/private/software
 
 if [ "$DATA_TYPE" = "WGS" ]; then
-    echo "Running fastp on WGS dataset..." 
-    for file in "$INPUT_DIR"/*R1.fastq.gz
-    do
-        name=$(basename "$file" _R1.fastq.gz)
-        echo "Running fastp on $name"
-        forward="${name}_R1.fastq.gz"
-        reverse="${name}_R2.fastq.gz"
 
-        ./executables/fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_wgs_cleaned_R1.fastq.gz" \
+    CLEANED_DIR="${OUTPUT_DIR}/wgs_cleaned_rawreads"
+    FASTP_INTER_DIR="${OUTPUT_DIR}/wgs_fastp_intermediate" 
+
+    mkdir -p "$CLEANED_DIR" "$FASTP_INTER_DIR"
+
+    echo "Running fastp on WGS dataset..." 
+    for file in "$INPUT_DIR"/*1.fastq
+    do
+        name=$(basename "$file" _1.fastq)
+        echo "Running fastp on $name"
+        forward="${name}_1.fastq"
+        reverse="${name}_2.fastq"
+
+        fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_wgs_cleaned_R1.fastq.gz" \
               -I "$INPUT_DIR/$reverse" -O "$CLEANED_DIR/${name}_wgs_cleaned_R2.fastq.gz" \
-              -z 4 --adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
-              --adapter_sequence_r2=AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20 \
+              --detect_adapter_for_pe \
               --trim_poly_g --length_required 100 --thread "$THREADS"
 
         mv fastp.html "${FASTP_INTER_DIR}/${name}_fastp.html" 
         mv fastp.json "${FASTP_INTER_DIR}/${name}_fastp.json"
-    done 
 
-    fastqc "${CLEANED_DIR}"/*.fastq.gz -t "$THREADS" -o "$FASTQC_DIR" 
-    multiqc "$FASTQC_DIR" -o "$MULTIQC_DIR" 
-    echo "Oyay! Outputs are in $OUTPUT_DIR."
+        rm "$INPUT_DIR/${name}_1.fastq" "$INPUT_DIR/${name}_2.fastq"
+        echo "fastp completed for $name"
+    done 
 
 elif [ "$DATA_TYPE" = "TargetCapture" ]; then
     echo "Running fastp on Target Capture dataset..." 
-    for file in "$INPUT_DIR"/*R1.fastq.gz
-    do
-        name=$(basename "$file" _R1.fastq.gz)
-        echo "Running fastp on $name"
-        forward="${name}_R1.fastq.gz"
-        reverse="${name}_R2.fastq.gz"
 
-        ./executables/fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_tc_cleaned_R1.fastq.gz" \
-              -I "$INPUT_DIR/$reverse" -O "$CLEANED_DIR/${name}_tc_cleaned_R2.fastq.gz" \
-              -z 4 --adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
-              --adapter_sequence_r2=AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20 \
+    CLEANED_DIR="${OUTPUT_DIR}/tc_cleaned_rawreads"
+    FASTP_INTER_DIR="${OUTPUT_DIR}/tc_fastp_intermediate" 
+
+    mkdir -p "$CLEANED_DIR" "$FASTP_INTER_DIR" 
+
+    for file in "$INPUT_DIR"/*_1.fastq
+    do
+        name=$(basename "$file" _1.fastq)
+        echo "Running fastp on $name"
+        forward="${name}_1.fastq"
+        reverse="${name}_2.fastq"
+
+        fastp -i "$INPUT_DIR/$forward" -o "$CLEANED_DIR/${name}_tc_cleaned_1.fastq.gz" \
+              -I "$INPUT_DIR/$reverse" -O "$CLEANED_DIR/${name}_tc_cleaned_2.fastq.gz" \
+              --detect_adapter_for_pe \
               --trim_poly_g --length_required 100 --thread "$THREADS"
 
         mv fastp.html "${FASTP_INTER_DIR}/${name}_fastp.html" 
         mv fastp.json "${FASTP_INTER_DIR}/${name}_fastp.json"
-    done 
 
-    fastqc "${CLEANED_DIR}"/*.fastq.gz -t "$THREADS" -o "$FASTQC_DIR" 
-    multiqc "$FASTQC_DIR" -o "$MULTIQC_DIR" 
-    echo "Oyay! Outputs are in $OUTPUT_DIR."
+        rm "$INPUT_DIR/${name}_1.fastq" "$INPUT_DIR/${name}_2.fastq" -f
+        echo "fastp completed for $name"
+    done
+
 else
     echo "OH NO! Unknown DATA_TYPE '$DATA_TYPE'. Use 'WGS' or 'TargetCapture'."
     exit 1

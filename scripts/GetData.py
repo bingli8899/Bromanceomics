@@ -140,7 +140,7 @@ if args.process_metadata:
     # Count per sp and genera: 
     wgs_spCount = utilities.count_unique_species(wgs_lst, "ScientificName")
     wgs_sp_counts = os.path.join(wgs_dir, f"{group}_wgs_sp_counts.tsv")
-    wgs_genera_counts = os.path.join(wgs_dir, f"{gourp}_wgs_genera_counts.tsv")
+    wgs_genera_counts = os.path.join(wgs_dir, f"{group}_wgs_genera_counts.tsv")
     WGScount_dic = utilities.count_occurrence(wgs_lst, wgs_sp_counts, "ScientificName") 
     print(f"Species and counts are written to {wgs_sp_counts}")
     print("There are ", wgs_spCount, f" unique species in the {current_dataset} dataset") 
