@@ -20,8 +20,10 @@ mkdir -p "$BAM_DIR" "$VCF_DIR" "$STATS_DIR"
 bwa index "$REF"
 samtools faidx "$REF"
 
-R1="${INPUT_DIR}/${READ_PREFIX}_cleaned_R1.fastq.gz"
-R2="${INPUT_DIR}/${READ_PREFIX}_cleaned_R2.fastq.gz"
+# R1="${INPUT_DIR}/${READ_PREFIX}_cleaned_R1.fastq.gz"
+# R2="${INPUT_DIR}/${READ_PREFIX}_cleaned_R2.fastq.gz"
+R1="${INPUT_DIR}/${READ_PREFIX}_cleaned_1.fastq.gz"
+R2="${INPUT_DIR}/${READ_PREFIX}_cleaned_2.fastq.gz"
 
 FINAL_BAM="${BAM_DIR}/${READ_PREFIX}.plastome.rmdup.bam" 
 VCF_GZ="${VCF_DIR}/${READ_PREFIX}.vcf.gz"
@@ -84,7 +86,7 @@ bcftools index --threads $THREADS "$VCF_NORM"
 bcftools consensus -f "$REF" -m "${READ_PREFIX}.lowcov.bed" "$VCF_NORM" > "$OUT_DIR/${READ_PREFIX}_plastome.fasta"
 
 # Clean intermediate files so that I have enough storage space 
-rm -f *sam *bam *.bed 
+rm -f *sam *bam *.bed *.bai 
 rm -f "${VCF_DIR}/*.norm.gz" "${VCF_DIR}/*.csi" 
 rm -f "${BAM_DIR}/*.rmdup.bam" "${BAM_DIR}/*.rmdup.bam.bai"
 
