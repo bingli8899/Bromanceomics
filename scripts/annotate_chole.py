@@ -1,3 +1,12 @@
+"""
+Script to annotate all FASTA files in a folder using chloe.jl
+Handles special cases for sequence headers containing NA
+Usage:
+    python annotate_chole.py 
+        --input_folder <input_folder>
+        --output_folder <output_folder>
+"""
+
 import os
 import subprocess
 import glob

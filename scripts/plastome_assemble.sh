@@ -20,8 +20,6 @@ mkdir -p "$BAM_DIR" "$VCF_DIR" "$STATS_DIR"
 bwa index "$REF"
 samtools faidx "$REF"
 
-# R1="${INPUT_DIR}/${READ_PREFIX}_cleaned_R1.fastq.gz"
-# R2="${INPUT_DIR}/${READ_PREFIX}_cleaned_R2.fastq.gz"
 R1="${INPUT_DIR}/${READ_PREFIX}_cleaned_1.fastq.gz"
 R2="${INPUT_DIR}/${READ_PREFIX}_cleaned_2.fastq.gz"
 
