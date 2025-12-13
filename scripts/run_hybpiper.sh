@@ -147,6 +147,7 @@ while IFS= read -r sample_name || [ -n "$sample_name" ]; do
         --prefix "$sample_name" \
         --bwa \
         --cpu "$THREADS" \
+        --force_overwrite \
         $NO_INTRONERATE; then
         
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] Successfully completed assembly for $sample_name"
@@ -186,12 +187,15 @@ echo "Generating Summary Statistics"
 echo "=========================================="
 
 SAMPLE_LIST_FILE="/tmp/hybpiper_sample_list_$$.txt"
-cat "$NAMELIST" | grep -v "^#" | grep -v "^$" | xargs > "$SAMPLE_LIST_FILE"
+cat "$NAMELIST" | grep -v "^#" | grep -v "^$" > "$SAMPLE_LIST_FILE"
+
+# Create the sample names argument for hybpiper stats
+SAMPLE_NAMES=$(grep -v "^#" "$NAMELIST" | grep -v "^$" | xargs)
 
 if hybpiper stats \
     -t_dna "$BAIT_FASTA" \
     gene \
-    --sample_names $(cat "$SAMPLE_LIST_FILE"); then
+    $(for sample in $SAMPLE_NAMES; do echo "--sample_name $sample"; done); then
     
     # Move stats files
     [ -f "seq_lengths.tsv" ] && mv "seq_lengths.tsv" "$STATS_OUTPUT/"
@@ -230,7 +234,7 @@ echo "=========================================="
 
 if hybpiper retrieve_sequences dna \
     -t_dna "$BAIT_FASTA" \
-    --sample_names $(cat "$SAMPLE_LIST_FILE") \
+    $(for sample in $SAMPLE_NAMES; do echo "--sample_name $sample"; done) \
     --fasta_dir "$SEQUENCE_OUTPUT"; then
     
     echo "Sequences retrieved successfully"
