@@ -38,7 +38,7 @@ for fasta_file in "$INPUT_DIR"/*.fasta "$INPUT_DIR"/*.fa "$INPUT_DIR"/*.fna; do
     
     echo "Processing: $(basename "$fasta_file") ... "
     
-    if mafft --thread "$threads" --auto "$fasta_file" > "$output_file" 2>/dev/null; then
+    if mafft --thread "$threads" --reorder --adjustdirectionaccurately "$fasta_file" > "$output_file" 2>/dev/null; then
         echo "   Saved to: $(basename "$output_file")"
         success=$((success + 1))
     else
