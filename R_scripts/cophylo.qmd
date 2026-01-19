@@ -1,0 +1,179 @@
+---
+title: "Co-phylogeny Analysis: ML Tree Trimmed vs Concatenated CDS Alignment"
+format: html
+---
+
+# This script creates a co-phylo plot between ML tree trimmed and concatenated CDS alignment trees
+
+```{r setup}
+# Install phytools if not already installed
+# if (!require("phytools", quietly = TRUE)) {
+#   install.packages("phytools")
+# }
+
+library(ape) 
+library(phytools)
+library(grDevices)
+
+# Set up directory (metadata folder in parent directory)
+input_dir <- "/nobackup/bingl/PlastomeGenomeAss/metadata" 
+output_dir <- "/nobackup/bingl/PlastomeGenomeAss/visualization"
+dir.create(input_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+## Load Tree Files
+
+This analysis compares the topologies of:
+1. **ML Tree Trimmed** - Maximum likelihood tree from trimmed alignment
+2. **Concatenated CDS Alignment** - Tree from concatenated coding sequences
+
+The co-phylogeny plot shows how the two trees differ in their topologies and branch lengths, with connecting lines indicating which taxa correspond between the two phylogenies.
+
+```{r load-trees}
+# Read the two tree files from metadata directory
+tree_ml_trimmed <- read.tree(file.path(input_dir, "ML_tree_trimmed_rooted.treefile")) 
+tree_concatenated_cds <- read.tree(file.path(input_dir, "concatenated_cds_alignment_rooted.treefile"))
+
+# Check tree properties
+cat(" Number of tips of ML Tree Trimmed:", length(tree_ml_trimmed$tip.label))
+cat("  Is rooted:", is.rooted(tree_ml_trimmed))
+cat(" Number of tips of the plastid CDS Tree:", length(tree_concatenated_cds$tip.label))
+cat("  Is rooted:", is.rooted(tree_concatenated_cds))
+```
+
+## Create Co-phylogeny Plot  
+
+```{r cophylo-plot}
+# Make sure phytools is loaded
+
+make_cophylo <- function(tree1, tree2,
+                         ladderize_right = FALSE,
+                         clean_quotes = TRUE,
+                         use.edge.length = TRUE,
+                         rotate = TRUE) {
+  
+  tree1 <- ladderize(tree1, right = ladderize_right)
+  tree2 <- ladderize(tree2, right = ladderize_right)
+  
+  # Clean tip labels
+  if (clean_quotes) {
+    tree1$tip.label <- gsub("'", "", tree1$tip.label)
+    tree2$tip.label <- gsub("'", "", tree2$tip.label)
+  }
+  
+  # Create association matrix (assumes same taxa)
+  assoc_matrix <- cbind(tree2$tip.label, tree2$tip.label)
+  
+  # Create cophylo object
+  asso <- phytools::cophylo(
+    tree1,
+    tree2,
+    assoc = assoc_matrix,
+    use.edge.length = use.edge.length,
+    rotate = rotate)
+  return(asso)
+}
+
+asso_ml_cds <- make_cophylo(tree_ml_trimmed, tree_concatenated_cds)
+cairo_pdf(file.path(output_dir, "cophylo_fullplastome_plastid_cds.pdf"),
+            onefile = TRUE,
+          width = 60, height = 180) 
+plot(asso_ml_cds,
+     fsize = 1.3,
+     link.lwd = 1.5,
+     link.col = "grey",
+     scale.bar = c(0.01, 0.01),
+     x.lim = c(-0.2, 1.2))
+dev.off()
+
+```
+
+## Compare the genus tree between full plastome and plastid cds 
+
+```{r}
+fullplastome_genus_ml_tree <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/fullplastome_ML_genus_tree.nwk")
+plastid_cds_genus_ml_tree <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/plastid_cds_ML_genus_tree.nwk")
+
+# Check tree properties
+cat("Number of tips of ML full plastome genus tree", length(fullplastome_genus_ml_tree$tip.label), "\n")
+cat("  Is rooted:", is.rooted(fullplastome_genus_ml_tree), "\n\n")
+cat("Number of tips of plastid cds ml genus tree:", length(plastid_cds_genus_ml_tree$tip.label), "\n")
+cat("  Is rooted:", is.rooted(plastid_cds_genus_ml_tree), "\n")
+
+
+asso_ml_fullplastome_plastid_cds_ml <- make_cophylo(fullplastome_genus_ml_tree, plastid_cds_genus_ml_tree)
+cairo_pdf(
+     file.path(output_dir, "cophylo_fullplastome_plastid_cds_genustree.pdf"),
+            onefile = TRUE, 
+          width = 20, height = 50) 
+plot(asso_ml_fullplastome_plastid_cds_ml,
+     fsize = 1.3,
+     link.lwd = 1.5,
+     link.col = "grey",
+     scale.bar = c(0.05, 0.05),
+     x.lim = c(-0.2, 1.2))
+dev.off()
+
+```
+
+
+```{r}
+
+fullplastome_ml_tree_subfamily <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/fullplastome_ML_genus_tree.nwk")
+plastid_cds_ml_subfamly <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/plastid_cds_ML_subfamily_tree.nwk")
+
+# Check tree properties
+cat("Number of tips of ML full plastome subfamily tree", length(ffullplastome_ml_tree_subfamily$tip.label), "\n")
+cat("  Is rooted:", is.rooted(plastid_cds_ml_subfamly ), "\n\n")
+cat("Number of tips of plastid cds ml subfamily tree:", length(plastid_cds_ml_subfamly$tip.label), "\n")
+cat("  Is rooted:", is.rooted(plastid_cds_ml_subfamly), "\n")
+
+
+asso_fullplastome_plastid_cds_ml_subfamily <- make_cophylo(plastid_cds_ml_subfamly, plastid_cds_ml_subfamly)
+cairo_pdf(
+     file.path(output_dir, "cophylo_fullplastome_plastid_cds_subfamily_tree.pdf"),
+            onefile = TRUE, 
+          width = 20, height = 20) 
+plot(asso_fullplastome_plastid_cds_ml_subfamily, 
+     fsize = 1.3,
+     link.lwd = 1.5,
+     link.col = "grey",
+     scale.bar = c(0.05, 0.05),
+     x.lim = c(-0.2, 1.2))
+dev.off()
+
+```
+
+## Make a cophylo between w-astral nuclear tree and ML tree: 
+
+```{r}
+# Read the two tree files from metadata directory
+ml_nuclear <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/gcf_scf_2hec_MLbasetree.tree") # the gch scf tree is based on the ml tree of nuclear 
+astral_nuclear <- read.tree("/nobackup/bingl/PlastomeGenomeAss/metadata/nuclear_astral_2Hec_weighted_tree.treefile")
+
+# Check tree properties
+cat("Number of tips of ML nuclear", length(ml_nuclear$tip.label), "\n")
+cat("  Is rooted:", is.rooted(ml_nuclear), "\n\n")
+cat("Number of tips of astral nuclear tree:", length(astral_nuclear$tip.label), "\n")
+cat("  Is rooted:", is.rooted(astral_nuclear), "\n")
+
+# Root the astral_nuclear tree on Typha species
+typha_idx <- grep("Typha", astral_nuclear$tip.label)
+
+astral_nuclear <- root(astral_nuclear, outgroup = astral_nuclear$tip.label[typha_idx], resolve.root = TRUE)
+
+asso_ml_astral_nuclear <- make_cophylo(ml_nuclear, astral_nuclear)
+cairo_pdf(
+     file.path(output_dir, "cophylo_nuclearML_astral.pdf"),
+            onefile = TRUE, 
+          width = 20, height = 20) 
+plot(asso_ml_astral_nuclear,
+     fsize = 1.3,
+     link.lwd = 1.5,
+     link.col = "grey",
+     scale.bar = c(0.05, 0.05),
+     x.lim = c(-0.2, 1.2))
+dev.off()
+```
+
+

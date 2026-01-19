@@ -1,0 +1,73 @@
+
+```{r}
+setwd("/nobackup/bingl/PlastomeGenomeAss/R_scripts")
+
+library(ape)
+library(phytools)
+library(plotrix)
+```
+
+```{r} 
+mytree[1]
+```
+
+```{r}
+mytree$tip.label 
+mytree$edge.length
+```
+```{r}
+# Read BEAST tree - try read.tree first, if it fails use read.nexus
+mytree <- read.nexus("../metadata/all_plastid_genes_mcc_beast_rooted.tre", "nexus") 
+
+# Remove single quotes from tip labels
+mytree$tip.label <- gsub("'", "", mytree$tip.label)
+
+# Simple plot to check tree
+plot(mytree)
+```
+
+```{r}
+# Create basic fan plot
+pdf("../visualization/Plastid_phylogeny.pdf")
+plot(mytree, type="fan", font=1, adj=0.5, no.margin=TRUE, edge.width=1, 
+     show.tip.label=TRUE, label.offset=0.01, cex=0.2)
+
+# Check if tree has branch lengths for time scale
+if(!is.null(mytree$edge.length)) {
+  h <- max(nodeHeights(mytree))
+  g <- signif(h, digits=2)
+  
+  # Only add time scale if values are finite
+  if(is.finite(g) && g > 0) {
+    # Create time intervals 
+    time_interval <- 15 
+    obj <- axis(1, pos=-0.015*g, at=seq(0, g, by=time_interval), 
+                labels=seq(g, 0, by=-time_interval), 
+                hadj=0.6, mgp=c(3, 0.25, 1), cex.axis=0.75, lwd=0.85)
+    
+    text(x=0.4*g, y=-0.14*g, "Time (Million Years Ago)", cex=0.75)
+    
+    # Add time rings
+    for(j in 1:(length(obj))){
+      draw.arc(0, 0, radius=obj[j], deg1=0, deg2=360, lwd=1, 
+               col=make.transparent("gray", 0.35))
+    }
+  } else {
+    cat("Warning: Tree height is not finite, skipping time scale\n")
+  }
+} else {
+  cat("Warning: Tree has no branch lengths, skipping time scale\n")
+}
+
+dev.off()
+```
+
+```{r}
+# Display basic tree info
+if(!is.null(mytree$edge.length)) {
+  h <- max(nodeHeights(mytree))
+  cat("Tree height (max age):", h, "\n")
+}
+cat("Number of tips:", length(mytree$tip.label), "\n")
+cat("Number of nodes:", mytree$Nnode, "\n")
+```
