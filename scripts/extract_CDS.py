@@ -5,6 +5,11 @@ Extract CDS regions from GenBank (.gbf) and FASTA (.fsa) files.
 This script reads GenBank annotation files and corresponding FASTA files,
 extracts CDS regions (handling complement and join operations), and saves
 each CDS as a separate FASTA file named as {basename}_{gene_name}.fasta
+
+usage example: 
+python extract_CDS.py \
+  --input plann_annotated_output \
+  --output cds_extracted 
 """
 
 import os

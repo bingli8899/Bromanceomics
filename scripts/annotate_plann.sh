@@ -28,6 +28,7 @@ mkdir -p "$output_folder"
 
 # Annotate all .fasta files
 PLANN_PATH="/nobackup/bingl/PlastomeGenomeAss/software/plann-1.1.2/"
+export PATH=/nobackup/bingl/PlastomeGenomeAss/software/plann-1.1.2/lib:$PATH
 
 for fasta_file in "$input_folder"/*.fasta; do
     if [[ -f "$fasta_file" ]]; then

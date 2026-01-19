@@ -10,8 +10,8 @@ import re
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
 # CHANGE THESE:
-API_KEY = "api_key_here"   
-EMAIL   = "emailaddress"    
+API_KEY = "025d08c033560e04840847cfd87a0d991108"   
+EMAIL   = "bingli8899@gmail.com"    
 TOOL    = "PlastomeFetcher"
 
 # With API key you can go up to 10 rps safely
