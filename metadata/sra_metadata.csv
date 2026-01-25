@@ -1,0 +1,321 @@
+Accession,BioProject,BioProject_Title,Experiment,Study,BioSample
+ERR14050619,,,ERX13453624,ERP166455,ERS22433639
+ERR14050632,,,ERX13453637,ERP166455,ERS22433707
+ERR14050703,,,ERX13453708,ERP166455,ERS22433638
+ERR4179992,,,ERX4143416,ERP121978,ERS4590965
+ERR9229973,,,ERX8772756,ERP136208,ERS10966285
+ERR9229974,,,ERX8772757,ERP136208,ERS10966286
+ERR9229975,,,ERX8772758,ERP136208,ERS10966287
+ERR9229976,,,ERX8772759,ERP136208,ERS10966288
+SRR10023782,PRJNA562459,genome skimming raw data for three species in Puya genus,SRX6760822,SRP219349,SRS5309512
+SRR10120772,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850385,SRP221659,SRS5388857
+SRR10120774,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850383,SRP221659,SRS5388855
+SRR10120775,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850382,SRP221659,SRS5388854
+SRR10120777,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850380,SRP221659,SRS5388852
+SRR10120779,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850378,SRP221659,SRS5388850
+SRR10120780,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850377,SRP221659,SRS5388849
+SRR10120782,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850375,SRP221659,SRS5388847
+SRR10120783,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850374,SRP221659,SRS5388846
+SRR10120784,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850373,SRP221659,SRS5388845
+SRR10120786,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850371,SRP221659,SRS5388843
+SRR10120790,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850367,SRP221659,SRS5388839
+SRR10120791,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850366,SRP221659,SRS5388838
+SRR10120794,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850363,SRP221659,SRS5388835
+SRR10120795,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850362,SRP221659,SRS5388834
+SRR10120797,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850360,SRP221659,SRS5388832
+SRR10120798,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850359,SRP221659,SRS5388831
+SRR10120799,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850358,SRP221659,SRS5388830
+SRR10120800,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850357,SRP221659,SRS5388829
+SRR10120802,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850355,SRP221659,SRS5388827
+SRR10120806,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850351,SRP221659,SRS5388823
+SRR10120810,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850347,SRP221659,SRS5388819
+SRR10120811,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850346,SRP221659,SRS5388818
+SRR10120812,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850345,SRP221659,SRS5388817
+SRR10120813,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850344,SRP221659,SRS5388816
+SRR10120819,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850338,SRP221659,SRS5388810
+SRR10120820,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850337,SRP221659,SRS5388809
+SRR10120821,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850336,SRP221659,SRS5388808
+SRR10120823,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850334,SRP221659,SRS5388806
+SRR10120827,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850330,SRP221659,SRS5388802
+SRR10120830,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850327,SRP221659,SRS5388799
+SRR10120831,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850326,SRP221659,SRS5388798
+SRR10120833,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850324,SRP221659,SRS5388796
+SRR10120834,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850323,SRP221659,SRS5388795
+SRR10120837,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850320,SRP221659,SRS5388792
+SRR10120838,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850319,SRP221659,SRS5388791
+SRR10120840,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850317,SRP221659,SRS5388789
+SRR10120842,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850315,SRP221659,SRS5388787
+SRR10120844,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850313,SRP221659,SRS5388785
+SRR10120845,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850312,SRP221659,SRS5388784
+SRR10120846,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850311,SRP221659,SRS5388783
+SRR10120848,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850309,SRP221659,SRS5388781
+SRR10120849,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850308,SRP221659,SRS5388780
+SRR10120850,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850307,SRP221659,SRS5388779
+SRR10120853,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850304,SRP221659,SRS5388776
+SRR10120854,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850303,SRP221659,SRS5388775
+SRR10120855,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850302,SRP221659,SRS5388774
+SRR10120858,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850299,SRP221659,SRS5388771
+SRR10120862,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850295,SRP221659,SRS5388767
+SRR10120864,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850293,SRP221659,SRS5388765
+SRR10120865,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850292,SRP221659,SRS5388764
+SRR10120868,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850289,SRP221659,SRS5388761
+SRR10120869,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850288,SRP221659,SRS5388760
+SRR10120870,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850287,SRP221659,SRS5388759
+SRR10120873,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX6850284,SRP221659,SRS5388756
+SRR13700300,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089458,SRP306230,SRS8247035
+SRR13700302,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089456,SRP306230,SRS8247034
+SRR13700303,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089455,SRP306230,SRS8247032
+SRR13700308,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089450,SRP306230,SRS8247027
+SRR13700312,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089446,SRP306230,SRS8247023
+SRR13700314,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089444,SRP306230,SRS8247022
+SRR13700316,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089442,SRP306230,SRS8247019
+SRR13700317,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089441,SRP306230,SRS8247018
+SRR13700318,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089440,SRP306230,SRS8247017
+SRR13700320,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089438,SRP306230,SRS8247015
+SRR13700323,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089435,SRP306230,SRS8247012
+SRR13700325,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089433,SRP306230,SRS8247009
+SRR13700326,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089432,SRP306230,SRS8247010
+SRR13700327,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089431,SRP306230,SRS8247008
+SRR13700328,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089430,SRP306230,SRS8247007
+SRR13700329,PRJNA701548,Genomic short read sequencing for unravelling a timeline for Tillandsia evolution,SRX10089429,SRP306230,SRS8247006
+SRR13838351,PRJNA704933,,SRX10216828,SRP308995,SRS8361576
+SRR13838352,PRJNA704933,,SRX10216827,SRP308995,SRS8361575
+SRR13838353,,,,,
+SRR13838356,,,,,
+SRR13838359,PRJNA704933,,SRX10216820,SRP308995,SRS8361567
+SRR13838361,,,,,
+SRR13838364,,,,,
+SRR13838365,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216814,SRP308995,SRS8361561
+SRR13838367,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216812,SRP308995,SRS8361562
+SRR13838368,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216811,SRP308995,SRS8361559
+SRR13838369,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216810,SRP308995,SRS8361558
+SRR13838370,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216809,SRP308995,SRS8361555
+SRR13838371,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216808,SRP308995,SRS8361557
+SRR13838372,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216807,SRP308995,SRS8361556
+SRR13838373,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216806,SRP308995,SRS8361554
+SRR13838374,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216805,SRP308995,SRS8361553
+SRR13838375,PRJNA704933,,SRX10216804,SRP308995,SRS8361552
+SRR13838376,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216803,SRP308995,SRS8361551
+SRR13838377,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216802,SRP308995,SRS8361550
+SRR13838378,PRJNA704933,,SRX10216801,SRP308995,SRS8361549
+SRR13838379,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216800,SRP308995,SRS8361548
+SRR13838381,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216798,SRP308995,SRS8361547
+SRR13838382,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216797,SRP308995,SRS8361595
+SRR13838383,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216796,SRP308995,SRS8361545
+SRR13838384,PRJNA704933,,SRX10216795,SRP308995,SRS8361544
+SRR13838385,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216794,SRP308995,SRS8361543
+SRR13838386,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216793,SRP308995,SRS8361541
+SRR13838387,PRJNA704933,,SRX10216792,SRP308995,SRS8361542
+SRR13838388,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216791,SRP308995,SRS8361540
+SRR13838389,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216790,SRP308995,SRS8361539
+SRR13838390,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216789,SRP308995,SRS8361538
+SRR13838391,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216788,SRP308995,SRS8361536
+SRR13838393,PRJNA704933,,SRX10216786,SRP308995,SRS8361535
+SRR13838394,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216785,SRP308995,SRS8361534
+SRR13838395,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216784,SRP308995,SRS8361533
+SRR13838396,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216783,SRP308995,SRS8361532
+SRR13838397,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216782,SRP308995,SRS8361531
+SRR13838398,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216781,SRP308995,SRS8361530
+SRR13838399,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216780,SRP308995,SRS8361529
+SRR13838400,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216779,SRP308995,SRS8361527
+SRR13838401,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216778,SRP308995,SRS8361528
+SRR13838402,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216777,SRP308995,SRS8361526
+SRR13838403,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216776,SRP308995,SRS8361525
+SRR13838404,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216775,SRP308995,SRS8361523
+SRR13838405,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216774,SRP308995,SRS8361524
+SRR13838406,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216773,SRP308995,SRS8361522
+SRR13838407,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216772,SRP308995,SRS8361521
+SRR13838408,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216771,SRP308995,SRS8361520
+SRR13838409,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216770,SRP308995,SRS8361519
+SRR13838410,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216769,SRP308995,SRS8361518
+SRR13838411,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216768,SRP308995,SRS8361516
+SRR13838412,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216767,SRP308995,SRS8361517
+SRR13838413,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216766,SRP308995,SRS8361515
+SRR13838414,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216765,SRP308995,SRS8361514
+SRR13838415,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216764,SRP308995,SRS8361512
+SRR13838416,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216763,SRP308995,SRS8361513
+SRR13838417,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216762,SRP308995,SRS8361511
+SRR13838418,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216761,SRP308995,SRS8361510
+SRR13838419,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216760,SRP308995,SRS8361509
+SRR13838420,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216759,SRP308995,SRS8361508
+SRR13838421,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216758,SRP308995,SRS8361507
+SRR13838422,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216757,SRP308995,SRS8361504
+SRR13838423,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216756,SRP308995,SRS8361505
+SRR13838424,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216755,SRP308995,SRS8361506
+SRR13838425,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216754,SRP308995,SRS8361503
+SRR13838426,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216753,SRP308995,SRS8361501
+SRR13838427,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216752,SRP308995,SRS8361500
+SRR13838428,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216751,SRP308995,SRS8361499
+SRR13838429,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216750,SRP308995,SRS8361502
+SRR13838430,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216749,SRP308995,SRS8361498
+SRR13838431,PRJNA704933,,SRX10216748,SRP308995,SRS8361496
+SRR13838432,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216747,SRP308995,SRS8361497
+SRR13838433,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216746,SRP308995,SRS8361594
+SRR13838434,PRJNA704933,Phylogenomics of Bromelioideae,SRX10216745,SRP308995,SRS8361492
+SRR13838435,PRJNA704933,,SRX10216744,SRP308995,SRS8361494
+SRR13838436,PRJNA704933,,SRX10216743,SRP308995,SRS8361495
+SRR13838437,PRJNA704933,,SRX10216742,SRP308995,SRS8361493
+SRR15730871,PRJNA759878,,SRX12024379,SRP335856,SRS10029000
+SRR15730873,PRJNA759878,Target capture with Bromeliaceae,SRX12024377,SRP335856,SRS10028998
+SRR15730874,PRJNA759878,,SRX12024376,SRP335856,SRS10028997
+SRR15730876,PRJNA759878,Target capture with Bromeliaceae,SRX12024374,SRP335856,SRS10028995
+SRR15730877,PRJNA759878,,SRX12024373,SRP335856,SRS10028994
+SRR15730903,PRJNA759878,,SRX12024347,SRP335856,SRS10028999
+SRR15730906,PRJNA759878,,SRX12024344,SRP335856,SRS10028996
+SRR15730913,PRJNA759878,,SRX12024337,SRP335856,SRS10028990
+SRR15730922,PRJNA759878,Target capture with Bromeliaceae,SRX12024328,SRP335856,SRS10028980
+SRR15730924,PRJNA759878,,SRX12024326,SRP335856,SRS10028976
+SRR15730925,PRJNA759878,Target capture with Bromeliaceae,SRX12024325,SRP335856,SRS10028975
+SRR15730928,PRJNA759878,,SRX12024322,SRP335856,SRS10028972
+SRR15730930,PRJNA759878,Target capture with Bromeliaceae,SRX12024320,SRP335856,SRS10028970
+SRR15730937,,,,,
+SRR15730939,,,,,
+SRR15730941,PRJNA759878,Target capture with Bromeliaceae,SRX12024309,SRP335856,SRS10028959
+SRR15730942,PRJNA759878,Target capture with Bromeliaceae,SRX12024308,SRP335856,SRS10028958
+SRR15730943,PRJNA759878,Target capture with Bromeliaceae,SRX12024307,SRP335856,SRS10028957
+SRR15730953,PRJNA759878,Target capture with Bromeliaceae,SRX12024297,SRP335856,SRS10028947
+SRR16676438,PRJNA773727,New species from the Cryptanthoid Complex,SRX12877083,SRP344017,SRS10820067
+SRR16676439,PRJNA773727,New species from the Cryptanthoid Complex,SRX12877082,SRP344017,SRS10820065
+SRR16676440,PRJNA773727,New species from the Cryptanthoid Complex,SRX12877081,SRP344017,SRS10820066
+SRR27284155,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962121,SRP478907,SRS19929544
+SRR27284168,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962108,SRP478907,SRS19929531
+SRR27284169,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962107,SRP478907,SRS19929530
+SRR27284183,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962093,SRP478907,SRS19929516
+SRR27284188,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962088,SRP478907,SRS19929511
+SRR27284190,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962086,SRP478907,SRS19929509
+SRR27284193,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962083,SRP478907,SRS19929506
+SRR27284199,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962077,SRP478907,SRS19929500
+SRR27284211,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962065,SRP478907,SRS19929488
+SRR27284212,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962064,SRP478907,SRS19929487
+SRR27284216,PRJNA1052467,Tillandsia (subg. Tillandsia) whole-genome data,SRX22962060,SRP478907,SRS19929483
+SRR30465474,PRJNA649109,Genomic footprints of repeated evolution of CAM photosynthesis in a Neotropical species radiation,SRX25890605,SRP529320,SRS5388769
+SRR30470932,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896152,SRP221659,SRS22492051
+SRR30470933,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896151,SRP221659,SRS22492050
+SRR30470935,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896149,SRP221659,SRS22492049
+SRR30470936,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896148,SRP221659,SRS22492047
+SRR30470937,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896147,SRP221659,SRS22492046
+SRR30470939,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896145,SRP221659,SRS22492044
+SRR30470940,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896144,SRP221659,SRS22492042
+SRR30470942,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896142,SRP221659,SRS22492039
+SRR30470943,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896141,SRP221659,SRS22492040
+SRR30470944,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896140,SRP221659,SRS22492041
+SRR30470945,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896139,SRP221659,SRS22492038
+SRR30470946,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896138,SRP221659,SRS22492036
+SRR30470947,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896137,SRP221659,SRS22492033
+SRR30470949,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896135,SRP221659,SRS22492037
+SRR30470950,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896134,SRP221659,SRS22492034
+SRR30470951,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896133,SRP221659,SRS22492032
+SRR30470952,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896132,SRP221659,SRS22492031
+SRR30470953,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896131,SRP221659,SRS22492030
+SRR30470954,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896130,SRP221659,SRS22492028
+SRR30470955,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896129,SRP221659,SRS22492029
+SRR30470957,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896127,SRP221659,SRS22492026
+SRR30470958,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896126,SRP221659,SRS22492024
+SRR30470959,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896109,SRP221659,SRS22492008
+SRR30470960,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896125,SRP221659,SRS22492025
+SRR30470961,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896124,SRP221659,SRS22492023
+SRR30470963,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896122,SRP221659,SRS22492021
+SRR30470965,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896120,SRP221659,SRS22492019
+SRR30470967,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896118,SRP221659,SRS22492017
+SRR30470970,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896115,SRP221659,SRS22492016
+SRR30470971,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896114,SRP221659,SRS22492013
+SRR30470974,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896111,SRP221659,SRS22492009
+SRR30470976,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896108,SRP221659,SRS22492007
+SRR30470977,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896107,SRP221659,SRS22492006
+SRR30470978,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896106,SRP221659,SRS22492005
+SRR30470980,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896104,SRP221659,SRS22492003
+SRR30470983,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896101,SRP221659,SRS22492000
+SRR30470984,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896100,SRP221659,SRS22491999
+SRR30470986,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896098,SRP221659,SRS22491997
+SRR30470987,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896097,SRP221659,SRS22491996
+SRR30470988,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896096,SRP221659,SRS22491995
+SRR30470989,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896095,SRP221659,SRS22491994
+SRR30470990,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896094,SRP221659,SRS22491993
+SRR30470991,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896093,SRP221659,SRS22491992
+SRR30470992,PRJNA554504,,SRX25896092,SRP221659,SRS22491991
+SRR30470993,PRJNA554504,,SRX25896091,SRP221659,SRS22491990
+SRR30470995,PRJNA554504,,SRX25896089,SRP221659,SRS22491988
+SRR30470996,PRJNA554504,,SRX25896088,SRP221659,SRS22491987
+SRR30471002,,,,,
+SRR30471003,PRJNA554504,,SRX25896081,SRP221659,SRS22491980
+SRR30471007,PRJNA554504,,SRX25896077,SRP221659,SRS22491977
+SRR30471009,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896075,SRP221659,SRS22491974
+SRR30471010,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896074,SRP221659,SRS22491973
+SRR30471011,,,,,
+SRR30471013,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896071,SRP221659,SRS22491968
+SRR30471014,PRJNA554504,,SRX25896070,SRP221659,SRS22491970
+SRR30471015,PRJNA554504,,SRX25896069,SRP221659,SRS22491969
+SRR30471017,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896067,SRP221659,SRS22491966
+SRR30471018,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896066,SRP221659,SRS22491967
+SRR30471019,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896065,SRP221659,SRS22491964
+SRR30471020,,,,,
+SRR30471022,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896062,SRP221659,SRS22491961
+SRR30471023,PRJNA554504,,SRX25896061,SRP221659,SRS22491959
+SRR30471024,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896060,SRP221659,SRS22491960
+SRR30471026,PRJNA554504,,SRX25896058,SRP221659,SRS22491956
+SRR30471027,PRJNA554504,,SRX25896057,SRP221659,SRS22491957
+SRR30471029,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896055,SRP221659,SRS22491953
+SRR30471030,PRJNA554504,,SRX25896054,SRP221659,SRS22491954
+SRR30471031,PRJNA554504,Systematics of Vriesea (Bromeliaceae): phylogenetic relationships based on nuclear gene and partial plastome sequences,SRX25896053,SRP221659,SRS22491951
+SRR32974587,PRJNA1246188,Catopsis nitida,SRX28247634,SRP576488,SRS24595582
+SRR32984321,PRJNA1246510,,SRX28251163,SRP576555,SRS24598967
+SRR32984528,PRJNA1246524,,SRX28251356,SRP576565,SRS24599051
+SRR32988703,PRJNA1246191,,SRX28254991,SRP576606,SRS24601668
+SRR33339433,,,,,
+SRR33606639,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835271,SRP585973,SRS25066911
+SRR33606640,PRJNA1263623,,SRX28835270,SRP585973,SRS25066912
+SRR33606641,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835269,SRP585973,SRS25066910
+SRR33606642,PRJNA1263623,,SRX28835268,SRP585973,SRS25066909
+SRR33606643,PRJNA1263623,,SRX28835267,SRP585973,SRS25066908
+SRR33606644,PRJNA1263623,,SRX28835266,SRP585973,SRS25066906
+SRR33606645,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835265,SRP585973,SRS25066905
+SRR33606646,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835264,SRP585973,SRS25066907
+SRR33606647,PRJNA1263623,,SRX28835263,SRP585973,SRS25066904
+SRR33606648,PRJNA1263623,,SRX28835262,SRP585973,SRS25066903
+SRR33606649,,,,,
+SRR33606650,PRJNA1263623,,SRX28835260,SRP585973,SRS25066900
+SRR33606651,,,,,
+SRR33606652,PRJNA1263623,,SRX28835258,SRP585973,SRS25066899
+SRR33606653,,,,,
+SRR33606654,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835256,SRP585973,SRS25066897
+SRR33606655,PRJNA1263623,,SRX28835255,SRP585973,SRS25066896
+SRR33606664,PRJNA1263623,,SRX28835246,SRP585973,SRS25066887
+SRR33606665,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835245,SRP585973,SRS25066886
+SRR33606666,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835244,SRP585973,SRS25066885
+SRR33606667,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835243,SRP585973,SRS25066883
+SRR33606668,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835242,SRP585973,SRS25066884
+SRR33606669,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835241,SRP585973,SRS25066882
+SRR33606670,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835240,SRP585973,SRS25066881
+SRR33606671,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835239,SRP585973,SRS25066880
+SRR33606672,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835238,SRP585973,SRS25066878
+SRR33606673,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835237,SRP585973,SRS25066879
+SRR33606674,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835236,SRP585973,SRS25066876
+SRR33606675,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835235,SRP585973,SRS25066877
+SRR33606676,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835234,SRP585973,SRS25066875
+SRR33606677,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835233,SRP585973,SRS25066872
+SRR33606678,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835232,SRP585973,SRS25066874
+SRR33606679,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835231,SRP585973,SRS25066873
+SRR33606680,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835230,SRP585973,SRS25066871
+SRR33606681,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835229,SRP585973,SRS25066869
+SRR33606682,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835228,SRP585973,SRS25066870
+SRR33606683,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835227,SRP585973,SRS25066867
+SRR33606684,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835226,SRP585973,SRS25066866
+SRR33606685,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835225,SRP585973,SRS25066868
+SRR33606686,PRJNA1263623,Guzmania Species Sequencing GE6310,SRX28835224,SRP585973,SRS25066865
+SRR33894061,PRJNA1273098,"Phylogeny, structural patterns, and polymorphisms in Dyckia spp. from the Espinhaco mountain range based on complete chloroplast genome",SRX29105614,SRP590841,SRS25312452
+SRR33894062,PRJNA1273098,"Phylogeny, structural patterns, and polymorphisms in Dyckia spp. from the Espinhaco mountain range based on complete chloroplast genome",SRX29105613,SRP590841,SRS25312453
+SRR33894064,PRJNA1273098,"Phylogeny, structural patterns, and polymorphisms in Dyckia spp. from the Espinhaco mountain range based on complete chloroplast genome",SRX29105611,SRP590841,SRS25312449
+SRR33894065,PRJNA1273098,"Phylogeny, structural patterns, and polymorphisms in Dyckia spp. from the Espinhaco mountain range based on complete chloroplast genome",SRX29105610,SRP590841,SRS25312450
+SRR35004682,PRJNA1306505,Catopsis morreniana,SRX30122914,SRP609206,SRS26185390
+SRR35007172,PRJNA1306514,Catopsis subulata,SRX30123734,SRP609244,SRS26186194
+SRR5963808,PRJNA389669,Re-sequencing of Ananas species,SRX3121642,SRP116040,SRS2456224
+SRR5963859,PRJNA389669,Re-sequencing of Ananas species,SRX3121591,SRP116040,SRS2456173
+SRR5963860,PRJNA389669,Re-sequencing of Ananas species,SRX3121590,SRP116040,SRS2456172
+SRR5963870,PRJNA389669,Re-sequencing of Ananas species,SRX3121580,SRP116040,SRS2456162
+SRR9846915,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601552,SRP216534,SRS5166614
+SRR9846916,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601551,SRP216534,SRS5166613
+SRR9846917,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601550,SRP216534,SRS5166612
+SRR9846918,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601549,SRP216534,SRS5166611
+SRR9846920,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601547,SRP216534,SRS5166609
+SRR9846921,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601546,SRP216534,SRS5166608
+SRR9846928,PRJNA556891,"Genome skimming of Fascicularia-Ochagavia group (Bromelioideae, Bromeliaceae)",SRX6601539,SRP216534,SRS5166601
