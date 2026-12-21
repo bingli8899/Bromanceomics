@@ -1,0 +1,29 @@
+Name,species,data_type,source
+SRR15233976,Ananas comosus var. bracteatus,WGS,"SRA, assembled here"
+SRR15730967,Hechtia carlsoniae,target capture using Bromeliad 1776,"SRA, assembled here"
+SRR17069091,Puya macropoda,genome skimming,"SRA, assembled here"
+SRR27284202,Tillandsia fasciculata,WGS,"SRA, assembled here"
+SRR29188260,Acanthostachys pitcairnioides,RNAseq,"SRA, assembled here"
+SRR29188261,Aechmea fasciata,RNAseq,"SRA, assembled here"
+SRR29188306,Guzmania wittmackii,RNAseq,"SRA, assembled here"
+SRR29188355,Vriesea vagans,RNAseq,"SRA, assembled here"
+SRR30465474,Alcantarea trepida,WGS,"SRA, assembled here"
+SRR32988703,Catopsis floribunda,WGS,"SRA, assembled here"
+SRR15680749_Typha_domingensis_cleaned,Typha domingensis,,Li et al. 2026
+SRR15691252_Typha_latifolia_cleaned,Typha latifolia,,Li et al. 2026
+9988-JK-6_001_cleaned,Brocchinia micrantha,,Li et al. 2026
+Bro_red,Brocchinia reducta,,Li et al. 2026
+Bro_pan,Brocchinia paniculata,,Li et al. 2026
+9988-JK-6_038_cleaned,Brocchinia prismatica,,Li et al. 2026
+9988-JK-6_041_cleaned,Pitcairnia maidifolia,,Li et al. 2026
+9988-JK-6_003_cleaned,Pitcairnia nuda,,Li et al. 2026
+SRR29188278_cleaned,Fosterella spectabilis,,Li et al. 2026
+9988-JK-6_036_cleaned,Deuterocohnia chrysantha,,Li et al. 2026
+9988-JK-6_034_cleaned,Deuterocohnia meziana,,Li et al. 2026
+SRR29188274_cleaned,Dyckia leptostachya,,Li et al. 2026
+SRR29188276_cleaned,Dyckia remotiflora,,Li et al. 2026
+Puy_rai,Puya ramondii,,Li et al. 2026
+9988-JK-6_040_cleaned,Navia saxicola,,Li et al. 2026
+Nav_spl,Navia splendens,,Li et al. 2026
+Hec_lun,Hechtia lundelliorum,,Li et al. 2026
+Lin_sal,Lindmania longipes,,Li et al. 2026

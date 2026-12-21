@@ -1,0 +1,15 @@
+# local data, results and old material are not tracked
+archived/
+figures/
+data/*
+!data/README.md
+!data/accessions/
+
+*.docx
+*.Rdata
+.Rhistory
+Rplots.pdf
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
