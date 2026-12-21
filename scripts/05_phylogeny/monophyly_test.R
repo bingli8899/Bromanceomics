@@ -5,7 +5,8 @@
 # Needs ape. Writes figures/genus_monophyly.csv.
 #
 # The Typha outgroups and the misidentified Pitcairnia punicea sample (a Puya) are removed
-# first, as in the manuscript. The original test was not saved as code; the last block
+# first, as in the manuscript. Three tips labelled Vriesea are counted as Cipuropsis, the
+# genus the manuscript uses for them. The original test was not saved as code; the last block
 # repeats it on the counts printed in Table 1 (chi-squared = 2.01, P = 0.367).
 
 library(ape)
@@ -15,6 +16,7 @@ subfamilies <- read.csv("data/accessions/genus_to_subfamily.csv")
 
 tree <- drop.tip(tree, grep("^Typha_|^Pitcairnia_punicea", tree$tip.label, value = TRUE))
 genus <- sub("_.*", "", tree$tip.label)
+genus[tree$tip.label %in% c("Vriesea_dubia", "Vriesea_elata", "Vriesea_zamorensis")] <- "Cipuropsis"
 
 status <- sapply(sort(unique(genus)), function(g) {
   tips <- tree$tip.label[genus == g]
@@ -37,8 +39,7 @@ counts <- table(genera$group, factor(genera$status, levels = levels_status))
 cat("Genera in the tree:\n"); print(counts)
 print(chisq.test(counts))
 
-# Table 1 of the manuscript lists Cipuropsis (one species sampled) as para- or polyphyletic;
-# from the tree it is untested, which is the only difference from the counts above.
+# Counts printed in Table 1 of the manuscript, for comparison with those above.
 table1 <- matrix(c(11, 13, 12, 15, 8, 9), nrow = 2, byrow = TRUE,
                  dimnames = list(c("Bromelioideae", "other subfamilies"), levels_status))
 cat("Counts in Table 1:\n"); print(table1)

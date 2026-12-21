@@ -46,6 +46,6 @@ What is and is not established:
 - The mean ultrafast bootstrap of the final 557-tip ML tree is 91.0 +/- 16.3% over 554
   nodes; the manuscript's 91.3% matches earlier 583- and 586-tip versions of the tree.
 
-`monophyly_test.R` finds the same counts as Table 1 except for *Cipuropsis*, which has one
-species sampled and is therefore untested, not para- or polyphyletic (chi-squared = 1.91,
-P = 0.384, against 2.01 and 0.367 from Table 1). The original test was not saved as code.
+`monophyly_test.R` finds the same counts as Table 1 (chi-squared = 2.01, P = 0.367) once
+*Vriesea dubia*, *V. elata* and *V. zamorensis*, labelled *Vriesea* in the tree, are counted as
+*Cipuropsis*, as in the manuscript. The original test was not saved as code.
