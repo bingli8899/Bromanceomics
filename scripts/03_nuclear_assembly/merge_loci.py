@@ -4,7 +4,9 @@ Combine the loci recovered here with the per-locus fasta files of Li et al. (202
 
 HybPiper writes <locus>.FNA with headers like ">sample extra info"; headers are cut
 at the first space and each locus is written as <locus>.fasta holding the sequences
-from both sources.
+from both sources (HybPiper sequences first, upper case, as in the original script).
+Published files may end in .fasta or .fa. Unlike the original script, a sample that
+appears twice in one locus stops the run instead of being written twice.
 
 python merge_loci.py --hybpiper hybpiper_sequences --published li2026_loci --out final_fasta
 """
@@ -24,7 +26,7 @@ def read_fasta(path):
                     raise ValueError(f'Duplicate sample {name} in {path}')
                 records[name] = ''
             elif name:
-                records[name] += line
+                records[name] += line.upper()
     return records
 
 
@@ -38,11 +40,11 @@ out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 
 new = {p.stem: p for p in Path(args.hybpiper).glob('*.FNA')}
-old = {p.stem: p for p in Path(args.published).glob('*.fasta')}
+old = {p.stem: p for ext in ('*.fasta', '*.fa') for p in Path(args.published).glob(ext)}
 
 for locus in sorted(set(new) | set(old)):
     records = {}
-    for source in (old, new):
+    for source in (new, old):
         if locus in source:
             incoming = read_fasta(source[locus])
             duplicates = records.keys() & incoming.keys()

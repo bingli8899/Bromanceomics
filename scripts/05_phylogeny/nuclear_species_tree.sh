@@ -9,7 +9,9 @@ GENE_TREES=$(realpath "$2")
 OUT=$3
 mkdir -p "$OUT" && cd "$OUT"
 
-# coalescent species tree; wASTRAL weights gene trees by branch length and support
+# coalescent species tree; wASTRAL weights gene trees by branch length and support.
+# The original command, ASTER version and weighting options were not recorded; this call
+# uses the program defaults.
 wastral -i "$GENE_TREES" -o nuclear_wastral.tre
 
 # concatenate the loci, one partition per locus

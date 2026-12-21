@@ -1,3 +1,12 @@
+# Stage 1 of the plastome biogeography input: one tip per identified species in the dated
+# plastome tree (557 tips, including the two Typha outgroups) and the 11-area range matrix
+# (Appendix 5 before the range review). Stage 2, build_revised_ranges.R, removes Typha and the
+# misidentified Pitcairnia punicea, applies the range review and writes the 10-, 9- and 7-area
+# files used in the analyses.
+# Run from the repository root after scripts/09_figures/plot_plastome_chronogram.R, which writes
+# data/trees/plastome_beast_mcc_renamed.nexus.
+# Writes data/biogeography/all_plastid_genes_mcc_beast_rooted_uniqueTaxa.tre and
+# data/biogeography/Brom_biogeobears.txt (557 tips, areas A-K).
 library(tidyverse)
 library(readr)
 library(ape)
@@ -51,7 +60,8 @@ geo_ones_counts <- sapply(brom_clean[geo_cols], function(x) sum(x == 1, na.rm = 
 print("Number of rows with 1 in each geographic column:")
 print(geo_ones_counts)
 
-# Keep the eleven native areas until the nine-area coding is built below.
+# West Africa has no sampled species and is not used; the other eleven areas are kept.
+# Ochagavia elegans is the only sampled species of the Juan Fernandez Islands.
 selected_geo_cols <- geo_cols
 brom_clean$Juan_Fernandez[brom_clean$species_name == "Ochagavia elegans"] <- 1 
 
@@ -69,8 +79,6 @@ base_species_names <- sub(" \\(.*?\\)$", "", beast_tree@phylo$tip.label)
 
 print(paste("Number of tree tips:", length(beast_tree@phylo$tip.label))) # 583 
 # Remove unidentified species from tree# Remove species that are unidentified 
-beast_tree@phylo <- drop.tip(beast_tree@phylo,
-  grep("^Pitcairnia punicea($| )", beast_tree@phylo$tip.label, value = TRUE))
 tip_species <- beast_tree@phylo$tip.label 
 species_to_remove <- tip_species[grep(" sp\\.$| sp\\. ", tip_species)]
 print(species_to_remove) # removed 9 species which are unidentified 
@@ -305,11 +313,7 @@ cat("Final brom_clean rows:", nrow(brom_clean), "\n")
 cat("Species in tree:", length(beast_tree@phylo$tip.label), "\n")
 cat("Species overlap:", sum(brom_clean$species_name %in% tip_species_clean), "\n")
 
-# Nine-area analysis: combine Atacama, coastal Chile and Juan Fernandez.
-brom_clean$Atacama <- as.integer(
-  brom_clean$Atacama == 1 | brom_clean$Coastal_Chile == 1 | brom_clean$Juan_Fernandez == 1)
-selected_geo_cols <- setdiff(selected_geo_cols, c("Coastal_Chile", "Juan_Fernandez"))
-stopifnot(length(selected_geo_cols) == 9,
+stopifnot(length(selected_geo_cols) == 11,
           setequal(beast_tree_copy@phylo$tip.label, brom_clean$species_name))
 
 # Summary of geographic coverage by region
@@ -338,7 +342,7 @@ brom_phylip <- brom_clean %>%
   select(species_name, binary)
 
 # Save this tree with underscores in tip labels to match geography file
-write.tree(beast_tree_copy@phylo, file = "data/trees/plastome_chronogram_557taxa.tre")
+write.tree(beast_tree_copy@phylo, file = file.path(biogeopath, "all_plastid_genes_mcc_beast_rooted_uniqueTaxa.tre"))
 beast_tree_copy@phylo$tip.label[is.na(beast_tree_copy@phylo$tip.label)]
 
 # Write PHYLIP format file

@@ -1,100 +1,44 @@
+# Written by Nicholas J. Matzke for this study, from the BioGeoBEARS example script (Nicholas J. Matzke; GPL-3).
+# Run folder: brom1202/BGB_6models_9areas, December 2026; the same script was run for 7 and 10 areas and the nuclear trees (see README).
+# Run it inside a folder holding tree.newick and geog.data (see the README).
+# Only the machine-specific folder paths were changed, to the run folder ("./").
+
+cmds='
+cd ./
+Rscript Rscript_6models_v1.R | tee so1.txt &
+'
+
+
+# Load the package (after installation, see above).
+library(ape)
+library(optimx)   # optimx seems better than R's default optim()
+library(GenSA)    # GenSA seems better than optimx (but slower) on 5+ parameters, 
+                  # seems to sometimes fail on simple problems (2-3 parameters)
+library(rexpokit)
+library(cladoRcpp)
+library(snow)     # (if you want to use multicore functionality; some systems/R versions prefer library(parallel), try either)
+library(parallel)
+library(BioGeoBEARS)
+
 #######################################################
 # SETUP: YOUR WORKING DIRECTORY
 #######################################################
-outdir <- "data/biogeography/results"
-dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
-#######################################################
-# SETUP: installation of all packages needed
-#######################################################
-#  install.packages("devtools")
-library(devtools)
-# install.packages("snow")
-library(snow)
+# You will need to set your working directory to match your local system
 
-#install all the dependencies needed
-# install.packages("optimx", dependencies=TRUE, repos="http://cran.rstudio.com")
-# install.packages("phylobase", dependencies=TRUE, repos="http://cran.rstudio.com")
-# install.packages("Rcpp", dependencies=TRUE)
-# install.packages("RcppArmadillo", dependencies=TRUE)
-# install.packages("gdata", dependencies=TRUE)
-# install.packages("gtools", dependencies=TRUE)
-# install.packages("xtable", dependencies=TRUE)
-# install.packages("plotrix", dependencies=TRUE)
-# install.packages("vegan", dependencies=TRUE)
-# install.packages("FD", dependencies=TRUE)
-# install.packages("SparseM", dependencies=TRUE)
-# install.packages("ape", dependencies=TRUE)
-# install.packages("phylobase", dependencies=TRUE)
-# install.packages("rexpokit", dependencies=TRUE)
-# install.packages("cladoRcpp", dependencies=TRUE)
-# install.packages("GenSA")
-# install.packages("fdrtool")
-# install.packages("spam")
-# install.packages("MultinomialCI")
-# install.packages("phytools")
-# install.packages("statmod")
+# Note these very handy functions!
+# Command "setwd(x)" sets your working directory
+# Command "getwd()" gets your working directory and tells you what it is.
+# Command "list.files()" lists the files in your working directory
+# To get help on any command, use "?".  E.g., "?list.files"
 
-# From October 2018 onwards, install BioGeoBEARS from GitHub:
-# https://github.com/nmatzke/BioGeoBEARS
-library(devtools)
-# devtools::install_github(repo="nmatzke/BioGeoBEARS", INSTALL_opts="--byte-compile", dependencies=FALSE)
+# Set your working directory for output files
+# default here is your home directory ("~")
+# Change this as you like
+wd = "./"
+setwd(wd)
 
-#if all works well, the package will load no problem
-library(BioGeoBEARS)
-##### THIS SCRIPT WAS TAKEN FROM
-##### http://phylo.wikidot.com/biogeobears#script
-
-#######################################################
-# This is an introductory example script for the 
-# R package "BioGeoBEARS" by Nick Matzke
-# 
-# All scripts are copyright Nicholas J. Matzke, 
-# please cite if you use. License: GPL-3
-# http://cran.r-project.org/web/licenses/GPL-3
-#
-# The package is designed for ML and Bayesian inference
-# of 
-# 
-# (a) ancestral geographic ranges, and 
-# 
-# (b) perhaps more importantly, models for the 
-#     evolution of geographic range across a phylogeny.
-#
-# The example below implements and compares:
-# 
-# (1) The standard 2-parameter DEC model implemented in 
-#     the program LAGRANGE (Ree & Smith 2008); users will
-#     notice that the ML parameter inference and log-
-#     likelihoods are identical
-#
-# (2) A DEC+J model implemented in BioGeoBEARS, wherein
-#     a third parameter, j, is added, representing the 
-#     relative per-event weight of founder-event / jump
-#     speciation events at cladogenesis events.  The 
-#     higher j is, the more probability these events have,
-#     and the less probability the standard LAGRANGE
-#     cladogenesis events have.
-#
-# (3) Some standard model-testing (LRT and AIC) is 
-#     implemented at the end so that users may compare models
-#
-# (4) The script does similar tests of a DIVA-like model (Ronquist 1997)
-#     and a BAYAREA-like model (Landis, Matzke, Moore, & Huelsenbeck, 2013)
-# 
-#######################################################
-
-#######################################################
-# SETUP -- libraries/BioGeoBEARS updates
-#######################################################
-
-# Load the package (after installation, see above).
-library(GenSA)    # GenSA is better than optimx (although somewhat slower)
-library(FD)       # for FD::maxent() (make sure this is up-to-date)
-library(snow)     # (if you want to use multicore functionality; some systems/R versions prefer library(parallel), try either)
-library(parallel)
-library(rexpokit)
-library(cladoRcpp)
-library(BioGeoBEARS)
+# Double-check your working directory with getwd()
+getwd()
 
 #######################################################
 # SETUP: Extension data directory
@@ -108,12 +52,29 @@ library(BioGeoBEARS)
 # depending on your OS and settings. 
 # 
 # However, you can find the extdata directory like this:
-#extdata_dir = np(system.file("extdata", package="BioGeoBEARS"))
-#extdata_dir
-#list.files(extdata_dir)
+extdata_dir = np(system.file("extdata", package="BioGeoBEARS"))
+extdata_dir
+list.files(extdata_dir)
+
+# "system.file" looks in the directory of a specified package (in this case BioGeoBEARS)
+# The function "np" is just a shortcut for normalizePath(), which converts the 
+# path to the format appropriate for your system (e.g., Mac/Linux use "/", but 
+# Windows uses "\\", if memory serves).
+
+# Even when using your own data files, you should KEEP these commands in your 
+# script, since the plot_BioGeoBEARS_results function needs a script from the 
+# extdata directory to calculate the positions of "corners" on the plot. This cannot
+# be made into a straight up BioGeoBEARS function because it uses C routines 
+# from the package APE which do not pass R CMD check for some reason.
 
 #######################################################
 # SETUP: YOUR TREE FILE AND GEOGRAPHY FILE
+#######################################################
+# Example files are given below. To run your own data,
+# make the below lines point to your own files, e.g.
+# trfn = "/mydata/frogs/frogBGB/tree.newick"
+# geogfn = "/mydata/frogs/frogBGB/geog.data"
+
 #######################################################
 # Phylogeny file
 # Notes: 
@@ -129,22 +90,28 @@ library(BioGeoBEARS)
 #    your branchlengths to get them into reasonable units.
 # 6. DON'T USE SPACES IN SPECIES NAMES, USE E.G. "_"
 #######################################################
-# Pruned plastome chronogram for the nine-area analysis.
-trfn = "data/trees/plastome_chronogram_557taxa.tre" 
-# trfn = np("Bromeliaceae_dated_MCC.tre")
+# This is the example Newick file for Hawaiian Brom
+# (from Ree & Smith 2008)
+# "trfn" = "tree file name"
+trfn = "tree.newick"
 
-# # Load phylogenetic tree
-# max(beast_tree$edge.length) 
-# Clean tree tip labels  
-# beast_tree$tip.label <- sub("__(.*)", "_(\\1)", beast_tree$tip.label)
-# tr <- beast_tree
+# Look at the raw Newick file:
+moref(trfn)
+
+# Look at your phylogeny (plots to a PDF, which avoids issues with multiple graphics in same window):
+pdffn = "tree.pdf"
+pdf(file=pdffn, height=60, width=18)
 
 tr = read.tree(trfn)
-tr$tip.label[is.na(tr$tip.label)]
-# plot(tr)
-# print(tr$tip.label)
-# title("Bromeliaceae plastome tree")
-# axisPhylo() # plots timescale
+tr
+plot(tr, cex=0.5)
+title("Bromeliad phylogeny, from Givnish data")
+axisPhylo() # plots timescale
+mtext("Millions of years ago (Ma)", side=1, line=2)
+
+dev.off()
+cmdstr = paste0("open ", pdffn)
+system(cmdstr)
 
 #######################################################
 # Geography file
@@ -189,10 +156,9 @@ tr$tip.label[is.na(tr$tip.label)]
 #    data indicates they are the same genetic population.
 ######################################################
 
-# This is the example geography file for Hawaiian Psychotria
+# This is the example geography file for Hawaiian Brom
 # (from Ree & Smith 2008)
-#geogfn = np(paste(addslash(extdata_dir), "Psychotria_geog.data", sep=""))
-geogfn = np("data/biogeography/Brom_biogeobears.txt")
+geogfn = "geog.data"
 
 # Look at the raw geography text file:
 moref(geogfn)
@@ -220,13 +186,16 @@ max_range_size = 9
 # (this is also what is usually happening when LAGRANGE hangs: you have too many states!)
 #
 # To check the number of states for a given number of ranges, try:
-numstates_from_numareas(numareas=8, maxareas=6, include_null_range=TRUE)
+numstates_from_numareas(numareas=4, maxareas=4, include_null_range=TRUE)
+numstates_from_numareas(numareas=4, maxareas=4, include_null_range=FALSE)
+numstates_from_numareas(numareas=4, maxareas=3, include_null_range=TRUE)
+numstates_from_numareas(numareas=4, maxareas=2, include_null_range=TRUE)
+
 # Large numbers of areas have problems:
-numstates_from_numareas(numareas=10, maxareas=10, include_null_range=TRUE)
+numstates_from_numareas(numareas=9, maxareas=9, include_null_range=TRUE)
 
 # ...unless you limit the max_range_size:
-numstates_from_numareas(numareas=8, maxareas=7, include_null_range=TRUE)
-
+numstates_from_numareas(numareas=9, maxareas=9, include_null_range=TRUE)
 ####################################################
 ####################################################
 
@@ -255,6 +224,9 @@ numstates_from_numareas(numareas=8, maxareas=7, include_null_range=TRUE)
 #######################################################
 
 #######################################################
+#######################################################
+
+#######################################################
 # Run DEC
 #######################################################
 
@@ -270,7 +242,7 @@ BioGeoBEARS_run_object$geogfn = geogfn
 # Input the maximum range size
 BioGeoBEARS_run_object$max_range_size = max_range_size
 
-BioGeoBEARS_run_object$min_branchlength = 0.00000001    # Min to treat tip as a direct ancestor (no speciation event)
+BioGeoBEARS_run_object$min_branchlength = 0.000001    # Min to treat tip as a direct ancestor (no speciation event)
 BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC* model, DEC*+J, etc.
 # (For DEC* and other "*" models, please cite: Massana, Kathryn A.; Beaulieu, 
 #  Jeremy M.; Matzke, Nicholas J.; O’Meara, Brian C. (2015). Non-null Effects of 
@@ -296,8 +268,10 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 # Speed options and multicore processing if desired
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
-BioGeoBEARS_run_object$use_optimx = "GenSA"    # if FALSE, use optim() instead of optimx()
-BioGeoBEARS_run_object$num_cores_to_use = 4
+BioGeoBEARS_run_object$use_optimx = TRUE    # if FALSE, use optim() instead of optimx();
+# if "GenSA", use Generalized Simulated Annealing, which seems better on high-dimensional
+# problems (5+ parameters), but seems to sometimes fail to optimize on simple problems
+BioGeoBEARS_run_object$num_cores_to_use = 1
 # (use more cores to speed it up; this requires
 # library(parallel) and/or library(snow). The package "parallel" 
 # is now default on Macs in R 3.0+, but apparently still 
@@ -320,7 +294,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -342,24 +316,25 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table
 
 # Run this to check inputs. Read the error messages if you get them!
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # For a slow analysis, run once, then set runslow=FALSE to just 
 # load the saved result.
-runslow = TRUE #TRUE or false
-resfn = file.path(outdir, "Bromeliaceae_DEC.Rdata")
+runslow = TRUE
+resfn = "Brom_DEC_M0_unconstrained_v1.Rdata"
 if (runslow)
-{
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  resDEC = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resDEC = res
-}
+    {
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+    resDEC = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resDEC = res
+    }
 
 #######################################################
 # Run DEC+J
@@ -368,7 +343,7 @@ BioGeoBEARS_run_object = define_BioGeoBEARS_run()
 BioGeoBEARS_run_object$trfn = trfn
 BioGeoBEARS_run_object$geogfn = geogfn
 BioGeoBEARS_run_object$max_range_size = max_range_size
-BioGeoBEARS_run_object$min_branchlength = 0.00000001    # Min to treat tip as a direct ancestor (no speciation event)
+BioGeoBEARS_run_object$min_branchlength = 0.000001    # Min to treat tip as a direct ancestor (no speciation event)
 BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC* model, DEC*+J, etc.
 # (For DEC* and other "*" models, please cite: Massana, Kathryn A.; Beaulieu, 
 #  Jeremy M.; Matzke, Nicholas J.; O’Meara, Brian C. (2015). Non-null Effects of 
@@ -387,8 +362,10 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 # Speed options and multicore processing if desired
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
-BioGeoBEARS_run_object$use_optimx = "GenSA"    # if FALSE, use optim() instead of optimx()
-BioGeoBEARS_run_object$num_cores_to_use = 4
+BioGeoBEARS_run_object$use_optimx = TRUE    # if FALSE, use optim() instead of optimx();
+# if "GenSA", use Generalized Simulated Annealing, which seems better on high-dimensional
+# problems (5+ parameters), but seems to sometimes fail to optimize on simple problems
+BioGeoBEARS_run_object$num_cores_to_use = 1
 BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathology & isn't much faster at this scale
 
 # This function loads the dispersal multiplier matrix etc. from the text files into the model object. Required for these to work!
@@ -396,7 +373,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -423,48 +400,52 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","type"] = "free
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","init"] = jstart
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","est"] = jstart
 
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
-resfn = file.path(outdir, "Bromeliaceae_DEC+J.Rdata")
-runslow = TRUE#TRUE
+resfn = "Brom_DEC+J_M0_unconstrained_v1.Rdata"
+runslow = TRUE
 if (runslow)
-{
-  #sourceall("/Dropbox/_njm/__packages/BioGeoBEARS_setup/")
-  
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  
-  resDECj = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resDECj = res
-}
+    {
+    #sourceall("/Dropbox/_njm/__packages/BioGeoBEARS_setup/")
+
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+
+    resDECj = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resDECj = res
+    }
+
+#######################################################
+# PDF plots
+#######################################################
+pdffn = "Brom_DEC_vs_DEC+J_M0_unconstrained_v1.pdf"
+pdf(file=pdffn, height=60, width=18)
 
 #######################################################
 # Plot ancestral states - DEC
 #######################################################
-#may need to rerun this block of code twice if a lot isn't made right the firs time.
-pdf(file=file.path(outdir, "DEC_Bromeliaceae.pdf"), 20, 80)
-analysis_titletxt ="BioGeoBEARS DEC on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS DEC on Brom M0_unconstrained"
 
 # Setup
 results_object = resDEC
 scriptdir = np(system.file("extdata/a_scripts", package="BioGeoBEARS"))
 
-# plot with States and pie charts
+# States
 res2 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="text", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
 
+# Pie chart
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
-dev.off()
 
 #######################################################
 # Plot ancestral states - DECJ
 #######################################################
-pdf(file=file.path(outdir, "DEC+J_Bromeliaceae.pdf"), 10,10)
-analysis_titletxt ="BioGeoBEARS DEC+J on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS DEC+J on Brom M0_unconstrained"
 
 # Setup
 results_object = resDECj
@@ -475,7 +456,10 @@ res1 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=l
 
 # Pie chart
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
-dev.off()
+
+dev.off()  # Turn off PDF
+cmdstr = paste("open ", pdffn, sep="")
+system(cmdstr) # Plot it
 
 #######################################################
 #######################################################
@@ -523,8 +507,10 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 # Speed options and multicore processing if desired
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
-BioGeoBEARS_run_object$use_optimx = "GenSA"    # if FALSE, use optim() instead of optimx()
-BioGeoBEARS_run_object$num_cores_to_use = 4
+BioGeoBEARS_run_object$use_optimx = TRUE    # if FALSE, use optim() instead of optimx();
+# if "GenSA", use Generalized Simulated Annealing, which seems better on high-dimensional
+# problems (5+ parameters), but seems to sometimes fail to optimize on simple problems
+BioGeoBEARS_run_object$num_cores_to_use = 1
 BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathology & isn't much faster at this scale
 
 # This function loads the dispersal multiplier matrix etc. from the text files into the model object. Required for these to work!
@@ -532,7 +518,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -562,22 +548,23 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["mx01v","est"] = 0.
 # BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","init"] = 0.01
 # BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","est"] = 0.01
 
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
-runslow = TRUE#TRUE
-resfn = file.path(outdir, "Bromeliaceae_DIVALIKE.Rdata")
+runslow = TRUE
+resfn = "Brom_DIVALIKE_M0_unconstrained_v1.Rdata"
 if (runslow)
-{
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  resDIVALIKE = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resDIVALIKE = res
-}
+    {
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+    resDIVALIKE = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resDIVALIKE = res
+    }
 
 #######################################################
 # Run DIVALIKE+J
@@ -586,7 +573,7 @@ BioGeoBEARS_run_object = define_BioGeoBEARS_run()
 BioGeoBEARS_run_object$trfn = trfn
 BioGeoBEARS_run_object$geogfn = geogfn
 BioGeoBEARS_run_object$max_range_size = max_range_size
-BioGeoBEARS_run_object$min_branchlength = 0.00000001    # Min to treat tip as a direct ancestor (no speciation event)
+BioGeoBEARS_run_object$min_branchlength = 0.000001    # Min to treat tip as a direct ancestor (no speciation event)
 BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC* model, DEC*+J, etc.
 # (For DEC* and other "*" models, please cite: Massana, Kathryn A.; Beaulieu, 
 #  Jeremy M.; Matzke, Nicholas J.; O’Meara, Brian C. (2015). Non-null Effects of 
@@ -605,8 +592,10 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 # Speed options and multicore processing if desired
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
-BioGeoBEARS_run_object$use_optimx = "GenSA"    # if FALSE, use optim() instead of optimx()
-BioGeoBEARS_run_object$num_cores_to_use = 6
+BioGeoBEARS_run_object$use_optimx = TRUE    # if FALSE, use optim() instead of optimx();
+# if "GenSA", use Generalized Simulated Annealing, which seems better on high-dimensional
+# problems (5+ parameters), but seems to sometimes fail to optimize on simple problems
+BioGeoBEARS_run_object$num_cores_to_use = 1
 BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathology & isn't much faster at this scale
 
 # This function loads the dispersal multiplier matrix etc. from the text files into the model object. Required for these to work!
@@ -614,7 +603,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -660,31 +649,34 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","est"] = jstart
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","min"] = 0.00001
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","max"] = 1.99999
 
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
-resfn = file.path(outdir, "Bromeliaceae_DIVALIKE+J.Rdata")
-runslow = TRUE#TRUE
+resfn = "Brom_DIVALIKE+J_M0_unconstrained_v1.Rdata"
+runslow = TRUE
 if (runslow)
-{
-  #sourceall("/Dropbox/_njm/__packages/BioGeoBEARS_setup/")
-  
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  
-  resDIVALIKEj = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resDIVALIKEj = res
-}
+    {
+    #sourceall("/Dropbox/_njm/__packages/BioGeoBEARS_setup/")
+
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+
+    resDIVALIKEj = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resDIVALIKEj = res
+    }
+
+pdffn = "Brom_DIVALIKE_vs_DIVALIKE+J_M0_unconstrained_v1.pdf"
+pdf(file=pdffn, height=60, width=18)
 
 #######################################################
 # Plot ancestral states - DIVALIKE
 #######################################################
-pdf(file.path(outdir, "DIVAlike_Bromeliaceae.pdf"), 10,10)
-analysis_titletxt ="BioGeoBEARS DIVALIKE on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS DIVALIKE on Brom M0_unconstrained"
 
 # Setup
 results_object = resDIVALIKE
@@ -695,13 +687,11 @@ res2 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=l
 
 # Pie chart
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
-dev.off()
 
 #######################################################
 # Plot ancestral states - DIVALIKE+J
 #######################################################
-pdf(file.path(outdir, "DIVAlike+J_Bromeliaceae.pdf"), 10,10)
-analysis_titletxt ="BioGeoBEARS DIVALIKE+J on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS DIVALIKE+J on Brom M0_unconstrained"
 
 # Setup
 results_object = resDIVALIKEj
@@ -714,6 +704,8 @@ res1 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=l
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
 
 dev.off()
+cmdstr = paste("open ", pdffn, sep="")
+system(cmdstr)
 
 #######################################################
 #######################################################
@@ -777,8 +769,10 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 # Speed options and multicore processing if desired
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
-BioGeoBEARS_run_object$use_optimx = "GenSA"    # if FALSE, use optim() instead of optimx()
-BioGeoBEARS_run_object$num_cores_to_use = 4
+BioGeoBEARS_run_object$use_optimx = TRUE    # if FALSE, use optim() instead of optimx();
+# if "GenSA", use Generalized Simulated Annealing, which seems better on high-dimensional
+# problems (5+ parameters), but seems to sometimes fail to optimize on simple problems
+BioGeoBEARS_run_object$num_cores_to_use = 1
 BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathology & isn't much faster at this scale
 
 # This function loads the dispersal multiplier matrix etc. from the text files into the model object. Required for these to work!
@@ -786,7 +780,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -822,23 +816,24 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["mx01y","type"] = "
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["mx01y","init"] = 0.9999
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["mx01y","est"] = 0.9999
 
-# Check the inputs
+# Check the inputs; fixing any initial ("init") values outside min/max
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
-runslow = TRUE#TRUE
-resfn = file.path(outdir, "Bromeliaceae_BAYAREALIKE.Rdata")
+runslow = TRUE
+resfn = "Brom_BAYAREALIKE_M0_unconstrained_v1.Rdata"
 if (runslow)
-{
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  resBAYAREALIKE = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resBAYAREALIKE = res
-}
+    {
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+    resBAYAREALIKE = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resBAYAREALIKE = res
+    }
 
 #######################################################
 # Run BAYAREALIKE+J
@@ -867,7 +862,7 @@ BioGeoBEARS_run_object$include_null_range = TRUE    # set to FALSE for e.g. DEC*
 BioGeoBEARS_run_object$on_NaN_error = -1e50    # returns very low lnL if parameters produce NaN error (underflow check)
 BioGeoBEARS_run_object$speedup = TRUE          # shorcuts to speed ML search; use FALSE if worried (e.g. >3 params)
 BioGeoBEARS_run_object$use_optimx = "GenSA"
-BioGeoBEARS_run_object$num_cores_to_use = 4
+BioGeoBEARS_run_object$num_cores_to_use = 1
 BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathology & isn't much faster at this scale
 
 # This function loads the dispersal multiplier matrix etc. from the text files into the model object. Required for these to work!
@@ -875,7 +870,7 @@ BioGeoBEARS_run_object$force_sparse = FALSE    # force_sparse=TRUE causes pathol
 BioGeoBEARS_run_object = readfiles_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
 # Divide the tree up by timeperiods/strata (uncomment this for stratified analysis)
-#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE)
+#BioGeoBEARS_run_object = section_the_tree(inputs=BioGeoBEARS_run_object, make_master_table=TRUE, plot_pieces=FALSE, fossils_older_than=0.001, cut_fossils=FALSE)
 # The stratified tree is described in this table:
 #BioGeoBEARS_run_object$master_table
 
@@ -942,29 +937,32 @@ BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["e","max"] = 4.9999
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","min"] = 0.00001
 BioGeoBEARS_run_object$BioGeoBEARS_model_object@params_table["j","max"] = 0.99999
 
+BioGeoBEARS_run_object = fix_BioGeoBEARS_params_minmax(BioGeoBEARS_run_object=BioGeoBEARS_run_object)
 check_BioGeoBEARS_run(BioGeoBEARS_run_object)
 
-resfn = file.path(outdir, "Bromeliaceae_BAYAREALIKE+J.Rdata")
-runslow = TRUE#TRUE
+resfn = "Brom_BAYAREALIKE+J_M0_unconstrained_v1.Rdata"
+runslow = TRUE
 if (runslow)
-{
-  res = bears_optim_run(BioGeoBEARS_run_object)
-  res    
-  
-  save(res, file=resfn)
-  
-  resBAYAREALIKEj = res
-} else {
-  # Loads to "res"
-  load(resfn)
-  resBAYAREALIKEj = res
-}
+    {
+    res = bears_optim_run(BioGeoBEARS_run_object)
+    res    
+
+    save(res, file=resfn)
+
+    resBAYAREALIKEj = res
+    } else {
+    # Loads to "res"
+    load(resfn)
+    resBAYAREALIKEj = res
+    }
+
+pdffn = "Brom_BAYAREALIKE_vs_BAYAREALIKE+J_M0_unconstrained_v1.pdf"
+pdf(file=pdffn, height=60, width=18)
 
 #######################################################
 # Plot ancestral states - BAYAREALIKE
 #######################################################
-pdf(file.path(outdir, "BAYAREAlike_Bromeliaceae.pdf"), 10,10)
-analysis_titletxt ="BioGeoBEARS BAYAREALIKE on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS BAYAREALIKE on Brom M0_unconstrained"
 
 # Setup
 results_object = resBAYAREALIKE
@@ -975,12 +973,11 @@ res2 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=l
 
 # Pie chart
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
-dev.off()
+
 #######################################################
 # Plot ancestral states - BAYAREALIKE+J
 #######################################################
-pdf(file.path(outdir, "BAYAREAlike+J_Bromeliaceae.pdf"), 10,10)
-analysis_titletxt ="BioGeoBEARS BAYAREALIKE+J on Bromeliaceae"
+analysis_titletxt ="BioGeoBEARS BAYAREALIKE+J on Brom M0_unconstrained"
 
 # Setup
 results_object = resBAYAREALIKEj
@@ -993,6 +990,11 @@ res1 = plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=l
 plot_BioGeoBEARS_results(results_object, analysis_titletxt, addl_params=list("j"), plotwhat="pie", label.offset=0.45, tipcex=0.7, statecex=0.7, splitcex=0.6, titlecex=0.8, plotsplits=TRUE, cornercoords_loc=scriptdir, include_null_range=TRUE, tr=tr, tipranges=tipranges)
 
 dev.off()
+cmdstr = paste("open ", pdffn, sep="")
+system(cmdstr)
+
+#########################################################################
+#########################################################################
 #########################################################################
 #########################################################################
 # 
@@ -1001,7 +1003,12 @@ dev.off()
 # 
 #########################################################################
 #########################################################################
-# HELPFUL READING:
+#########################################################################
+#########################################################################
+
+#########################################################################
+#########################################################################
+# REQUIRED READING:
 #
 # Practical advice / notes / basic principles on statistical model 
 #    comparison in general, and in BioGeoBEARS:
@@ -1113,16 +1120,16 @@ teststable
 #######################################################
 
 # Loads to "restable"
-save(restable, file=file.path(outdir, "restable_v1.Rdata"))
-load(file=file.path(outdir, "restable_v1.Rdata"))
+save(restable, file="restable_v1.Rdata")
+load(file="restable_v1.Rdata")
 
 # Loads to "teststable"
-save(teststable, file=file.path(outdir, "teststable_v1.Rdata"))
-load(file=file.path(outdir, "teststable_v1.Rdata"))
+save(teststable, file="teststable_v1.Rdata")
+load(file="teststable_v1.Rdata")
 
 # Also save to text files
-write.table(restable, file=file.path(outdir, "restable.txt"), quote=FALSE, sep="\t")
-write.table(unlist_df(teststable), file=file.path(outdir, "teststable.txt"), quote=FALSE, sep="\t")
+write.table(restable, file="restable.txt", quote=FALSE, sep="\t")
+write.table(unlist_df(teststable), file="teststable.txt", quote=FALSE, sep="\t")
 
 #######################################################
 # Model weights of all six models
@@ -1145,41 +1152,9 @@ restable_AICc_rellike = put_jcol_after_ecol(restable_AICc_rellike)
 restable_AICc_rellike
 
 # Also save to text files
-write.table(restable_AIC_rellike, file=file.path(outdir, "restable_AIC_rellike.txt"), quote=FALSE, sep="\t")
-write.table(restable_AICc_rellike, file=file.path(outdir, "restable_AICc_rellike.txt"), quote=FALSE, sep="\t")
+write.table(restable_AIC_rellike, file="restable_AIC_rellike.txt", quote=FALSE, sep="\t")
+write.table(restable_AICc_rellike, file="restable_AICc_rellike.txt", quote=FALSE, sep="\t")
 
 # Save with nice conditional formatting
-write.table(conditional_format_table(restable_AIC_rellike), file=file.path(outdir, "restable_AIC_rellike_formatted.txt"), quote=FALSE, sep="\t")
-write.table(conditional_format_table(restable_AICc_rellike), file=file.path(outdir, "restable_AICc_rellike_formatted.txt"), quote=FALSE, sep="\t")
-
-#######################################################
-# Your results should be:
-#######################################################
-
-# > restable
-# 
-#                 LnL numparams            d            e         j
-# DEC           -34.5         2 3.504546e-02 2.835632e-02 0.0000000
-# DEC+J         -20.9         3 1.000000e-12 1.000000e-12 0.1142811
-# DIVALIKE      -33.1         2 4.474416e-02 1.000000e-12 0.0000000
-# DIVALIKE+J    -21.1         3 2.001000e-09 1.000000e-12 0.1157199
-# BAYAREALIKE   -40.3         2 1.738085e-02 3.040188e-01 0.0000000
-# BAYAREALIKE+J -21.6         3 1.000000e-12 1.000000e-12 0.1081158
-
-#######################################################
-# The p-value of the LRT (Likelihood Ratio Test) tells you whether or not you can reject the
-# null hypothesis that DEC and DEC+J confer equal likelihoods on the data
-#
-# AIC and AICc model weights are also shown, giving a sense of the relative probability of the two models.
-#
-# (One could easily do model weights between all 6 models, but this is not done here; s
-#  see Brian O'Meara's AIC webpage: http://www.brianomeara.info/tutorials/aic )
-#######################################################
-
-# > teststable
-# 
-#              alt        null LnLalt LnLnull DFalt DFnull DF Dstatistic    pval        test       tail  AIC1  AIC2 AICwt1  AICwt2 AICweight_ratio_model1 AICweight_ratio_model2
-# 1          DEC+J         DEC -20.95  -34.54     3      2  1      27.19 1.8e-07 chi-squared one-tailed  47.9 73.08   1.00 3.4e-06                 294893                3.4e-06
-# 11    DIVALIKE+J    DIVALIKE -21.09  -33.15     3      2  1      24.13 9.0e-07 chi-squared one-tailed 48.17  70.3   1.00 1.6e-05                  63797                1.6e-05
-# 12 BAYAREALIKE+J BAYAREALIKE -21.09  -33.15     3      2  1      24.13 9.0e-07 chi-squared one-tailed 48.17  70.3   1.00 1.6e-05                  63797                1.6e-05
-#
+write.table(conditional_format_table(restable_AIC_rellike), file="restable_AIC_rellike_formatted.txt", quote=FALSE, sep="\t")
+write.table(conditional_format_table(restable_AICc_rellike), file="restable_AICc_rellike_formatted.txt", quote=FALSE, sep="\t")

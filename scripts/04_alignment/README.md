@@ -17,9 +17,9 @@ python scripts/04_alignment/alignment_stats.py data/alignments/plastome_557taxa.
 
 | File | Purpose |
 |---|---|
-| `align_mafft.sh` | `mafft --auto --adjustdirectionaccurately` |
+| `align_mafft.sh` | `mafft --reorder --adjustdirectionaccurately` (the flags of the original script) |
 | `trim_trimal.sh` | `trimal -automated1` |
-| `filter_alignment.py` | drops sequences with more than 50% missing data and listed accessions |
+| `filter_alignment.py` | drops sequences with more than 50% non-ACGT characters and listed accessions |
 | `subset_alignment.py` | keeps one accession per species and renames sequences to species |
 | `alignment_stats.py` | variable sites, GC content, missing data |
 

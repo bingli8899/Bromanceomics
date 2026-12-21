@@ -11,8 +11,10 @@ mkdir -p "$OUTPUT_DIR"
 for fasta_file in "$INPUT_DIR"/*.fasta; do
     [ -e "$fasta_file" ] || continue
     name=$(basename "$fasta_file" .fasta)
-    # --adjustdirectionaccurately fixes sequences on the opposite strand
-    if ! mafft --auto --thread "$threads" --reorder --adjustdirectionaccurately \
+    # --adjustdirectionaccurately fixes sequences on the opposite strand.
+    # These are the flags of the original script; no MAFFT log was kept, and
+    # --auto (named in the manuscript) was not in the final version of it.
+    if ! mafft --thread "$threads" --reorder --adjustdirectionaccurately \
             "$fasta_file" > "$OUTPUT_DIR/${name}_mafft.fasta" 2>/dev/null; then
         echo "mafft failed: $name"
         rm -f "$OUTPUT_DIR/${name}_mafft.fasta"

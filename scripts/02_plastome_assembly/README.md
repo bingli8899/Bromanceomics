@@ -30,7 +30,16 @@ python scripts/02_plastome_assembly/extract_cds.py -i plann_output -o plastid_cd
 | `tbl_to_gbf.sh`, `extract_cds.py` | GenBank files from the plann tables, then one fasta per CDS |
 | `reference_identity.py` | identity of every aligned sequence to the reference, to spot assemblies that just copy the reference. SRR31371535, SRR31371543 and SRR31371554 were removed on this basis |
 
-The assembly runner retains the original 20x coverage mask; the manuscript says
-10x. This discrepancy needs to be resolved before reproducing the assemblies.
-The IR2 coordinate table must also be supplied; its format is described in
-`remove_IR2.py`.
+Coverage mask: sites with depth below 20 after duplicate removal are masked. The original
+runner passed 20 to the assembly script for both WGS and target-capture runs in every
+version of it, and `run_assembly.py` keeps that default. The manuscript says 10x; the
+per-sample assembly logs (kept only on the cluster) would settle which value the final
+assemblies used, and no local record supports 10x.
+
+The original runner did not download target-capture reads itself (they were fetched
+separately) and carried on after a failed sample; `run_assembly.py` downloads, cleans and
+assembles both kinds of data and stops at the first failure.
+The IR2 coordinate table (tab-separated: file name without `.fasta`, 1-based start, end) is
+not kept, and how its coordinates were obtained was not recorded. plann does not report IR
+boundaries; an earlier version of the IR-removal script read the `IR-2` line of Chloe `.sff`
+annotations instead. Files missing from the table are copied unchanged.

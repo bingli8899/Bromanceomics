@@ -22,13 +22,14 @@ used the dated plastome tree for biogeographic analyses.
 | 2. Reference-based plastome assembly, annotation, IR removal | [02_plastome_assembly](scripts/02_plastome_assembly/) | BWA-MEM 0.7.19, SAMtools/BCFtools 1.21, plann 1.1.2 |
 | 3. Nuclear locus assembly | [03_nuclear_assembly](scripts/03_nuclear_assembly/) | HybPiper 2.3.2 |
 | 4. Alignment, trimming, filtering | [04_alignment](scripts/04_alignment/) | MAFFT 7.526, trimAl 1.5 |
-| 5. ML trees, species tree, concordance factors | [05_phylogeny](scripts/05_phylogeny/) | IQ-TREE 2.4.0, AMAS, weighted ASTRAL |
-| 6. Divergence times | [06_dating](scripts/06_dating/) | SortaDate, BEAST 2.7.7 |
+| 5. ML trees, species tree, concordance factors, genus monophyly | [05_phylogeny](scripts/05_phylogeny/) | IQ-TREE 2.4.0, AMAS, weighted ASTRAL, R |
+| 6. Divergence times and plastome-nuclear age comparison | [06_dating](scripts/06_dating/) | SortaDate, BEAST 2.7.7, R |
 | 7. Identity check of the "*Pitcairnia punicea*" sample | [07_species_check](scripts/07_species_check/) | BLAST+ |
-| 8. Biogeography | [08_biogeography](scripts/08_biogeography/) | BioGeoBEARS |
+| 8. Range coding and GBIF check, sampling by area, ancestral ranges | [08_biogeography](scripts/08_biogeography/) | GBIF, WCVP, CoordinateCleaner, BioGeoBEARS, PhyBEARS.jl |
 | 9. Figures | [09_figures](scripts/09_figures/) | R (ape, ggtree, phytools) |
 
-Python scripts need `pandas`, `numpy`, `biopython` and `dendropy`. Shell and Python scripts take
+Python scripts need `pandas`, `numpy`, `scipy`, `pillow`, `biopython` and `dendropy`
+(`openpyxl` for the range-review workbook). Shell and Python scripts take
 their inputs as arguments; R scripts are run from the repository root and read from `data/`.
 
 ## Data

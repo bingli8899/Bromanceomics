@@ -26,8 +26,26 @@ bash scripts/05_phylogeny/nuclear_species_tree.sh trimmed_loci trimmed_loci/gene
 | `collapse_to_genus.py` | genus- and subfamily-level trees; lists non-monophyletic genera |
 | `gene_trees.sh` | one ML tree per nuclear locus |
 | `nuclear_species_tree.sh` | weighted ASTRAL tree, partitioned concatenated ML tree, gCF and sCF |
+| `monophyly_test.R` | monophyletic, untested and para-/polyphyletic genera in the plastome ML tree, and the chi-squared test of Bromelioideae against the other subfamilies |
 
-The archived IQ-TREE logs support the ML and concordance-factor settings. The
-original weighted-ASTRAL invocation was not found; the `wastral` command in the
-wrapper still needs confirmation. The plastome partition has two groups (exons
-and spacers), rather than a separate group for every gene and spacer.
+What is and is not established:
+
+- No IQ-TREE `.iqtree`, `.log` or `.best_scheme.nex` file of the final plastome or nuclear
+  runs, and no partition file or AMAS command, is kept locally (they are on the cluster).
+- `build_partition.py` writes two partitions (exons, i.e. CDS/rRNA/tRNA, and spacers). The
+  manuscript describes AMAS partitions with a model for every gene and spacer. Which scheme
+  produced the partitioned tree of Fig. S2 has to be read from the cluster run.
+- The nuclear ML tree was read from `partitions.nex.treefile`, so IQ-TREE was given a
+  partition file; the AMAS call and `-m MFP+MERGE` in `nuclear_species_tree.sh` are a
+  reconstruction consistent with that name.
+- The original weighted-ASTRAL command, ASTER version and weighting mode were not found;
+  only the input (`gene_tree_nuclear2hech.treefile`) and output names survive. The `wastral`
+  line in `nuclear_species_tree.sh` uses the program defaults and is not a record of the run.
+- No report of the partitioned-versus-unpartitioned comparison in Fig. S2 is kept locally,
+  so neither its RF distance nor the "93.1%" in the legend can be checked here.
+- The mean ultrafast bootstrap of the final 557-tip ML tree is 91.0 +/- 16.3% over 554
+  nodes; the manuscript's 91.3% matches earlier 583- and 586-tip versions of the tree.
+
+`monophyly_test.R` finds the same counts as Table 1 except for *Cipuropsis*, which has one
+species sampled and is therefore untested, not para- or polyphyletic (chi-squared = 1.91,
+P = 0.384, against 2.01 and 0.367 from Table 1). The original test was not saved as code.

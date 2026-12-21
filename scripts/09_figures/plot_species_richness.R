@@ -18,13 +18,26 @@ library(gridExtra)
 library(data.table)
 
 # Read the downloaded GBIF data
-brom_gbif <- read.csv("data/gbif/0036222-260226173443078.csv", sep = "\t", header = TRUE, stringsAsFactors = FALSE)
+brom_gbif <- read.csv("data/gbif/0036970-260226173443078.csv", sep = "\t", header = TRUE, stringsAsFactors = FALSE)
 names(brom_gbif)
 head(brom_gbif)
 # Clean the data
 brom_gbif_clean <- brom_gbif %>%
   select(species, decimallatitude, decimallongitude) %>%
-  drop_na(decimallatitude, decimallongitude, species)
+  drop_na(decimallatitude, decimallongitude, species) %>%
+  filter(decimallongitude > -117 & decimallatitude < 37) %>%
+  cc_cen(
+    lon = "decimallongitude",
+    lat = "decimallatitude",
+    buffer = 30000, # 30 km
+    value = "clean"
+  ) %>%
+  cc_inst(
+    lon = "decimallongitude",
+    lat = "decimallatitude",
+    buffer = 1000, # 1 km
+    value = "clean"
+  )
 
 # Define the geographic extent for the plot
 lon_min <- -120
@@ -60,35 +73,8 @@ colors <- c("white", "lightblue", "#009E73", "#FFFF00", "orange", "red", "purple
 # Dynamic breaks based on richness range
 breaks <- round(seq(0, max_richness, length.out = length(colors)))
 
-# Generate the species richness plot
-richness_plot <- ggplot() +
-  geom_sf(data = counts, aes(fill = species_richness), color = NA) +
-  geom_sf(data = world_land, fill = NA, color = "black", size = 0.2) +
-  scale_fill_gradientn(
-    colors = colors,
-    breaks = breaks,
-    na.value = "white",
-    limits = c(0, max_richness)
-  ) +
-  coord_sf(xlim = c(lon_min, lon_max), ylim = c(lat_min, lat_max), expand = FALSE) +
-  theme_minimal(base_size = 14) +
-  labs(fill = "Species Richness",
-       x = "Longitude", 
-       y = "Latitude") +
-  theme(
-    panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text = element_text(size = 8)
-  ) +
-  borders("world", colour = "black", size = 0.5)
+# Map of richness classes (the continuous version of the map is no longer drawn)
 
-# Save the plot to a PDF file
-dir.create("figures", showWarnings = FALSE)
-pdf(file="figures/bromeliaceae_richness_continuous.pdf", height=10, width=8)
-print(richness_plot)
-dev.off()
-
-# Same map with richness classes
 # Define breaks and labels for the richness categories
 breaks <- c(-1, 0, 10, 25, 50, 75, 100, 150, 200, Inf)
 labels <- c("0", "1-10", "11-25", "26-50", "51-75", "76-100", "101-150", "151-200", ">200")
@@ -126,6 +112,7 @@ richness_cat_plot <- ggplot() +
   geom_hline(yintercept = y_breaks, color = "grey", linetype = "dotted", linewidth = 0.5) +
   geom_vline(xintercept = x_breaks, color = "grey", linetype = "dotted", linewidth = 0.5)
 
+dir.create("figures", showWarnings = FALSE)
 pdf(file="figures/bromeliaceae_richness_categorical.pdf", height=8, width=8)
 print(richness_cat_plot)
 dev.off()
