@@ -43,6 +43,10 @@ What is and is not established:
   line in `nuclear_species_tree.sh` uses the program defaults and is not a record of the run.
 - No report of the partitioned-versus-unpartitioned comparison in Fig. S2 is kept locally,
   so neither its RF distance nor the "93.1%" in the legend can be checked here.
+- Collapsing the 557-tip whole-plastome tree gives 123 genus-level tips. The saved
+  `plastome_ml_genus.nwk` has 127 and matches the collapsed 583-tip plastid CDS tree
+  in topology, support and branch lengths. Regenerate the genus tree from the intended
+  species tree before plotting. The Table 1 test reads the full species tree directly.
 - The mean ultrafast bootstrap of the final 557-tip ML tree is 91.0 +/- 16.3% over 554
   nodes; the manuscript's 91.3% matches earlier 583- and 586-tip versions of the tree.
 

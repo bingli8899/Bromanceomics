@@ -105,7 +105,7 @@ The manuscript reports results from both:
 | 10 areas, DEC and DEC+J with Yule | the two Yule scripts | December, 554 tips | as above | not reported (lnL -2551.97 and -2551.06) |
 | 9, 10 and 7 areas, six models | `biogeobears/bgb_6models.R` | December, 554 tips | max range 9 (10 and 7 for the other schemes); `include_null_range = TRUE`; optimx (bobyqa); `force_sparse = FALSE`; ML only | Table 5 (9 areas) |
 | nuclear tree, six models | `biogeobears/bgb_6models.R` | December, 26 and 28 tips | 11 areas, max range 7 | Results, nuclear analysis |
-| 7 and 9 areas, DEC+J with stochastic mapping | `biogeobears/bgb_decj_bsm_{7,9}areas.R` | July, 555 tips | max range 7 or 9; `runBSM` with 200 maps, `seedval = 12345`; event counts with `count_ana_clado_events` | Table 6, Fig. S6 |
+| 7 and 9 areas, DEC+J with stochastic mapping | `biogeobears/bgb_decj_bsm_{7,9}areas.R` | July, 555 tips | max range 7 or 9; `runBSM` with 200 maps, `seedval = 12345`; event counts with `count_ana_clado_events` | Table 6, Fig. 7 (9 areas), Fig. S6 (7 areas) |
 | 9 areas, DEC+J, single-area root | `biogeobears/bgb_decj_9areas_root1area.R` | July, 555 tips | root prior 1 for every single-area range and 0 otherwise (`fixnode`, `fixlikes`) | Fig. S8 |
 | as above, time-stratified | `biogeobears/bgb_decj_9areas_root1area_time_stratified.R` with `time_strata/` | July, 555 tips | periods 0-20 and 20-200 Ma (`timeperiods.txt`); dispersal multiplier 0 between Guayana Shield, Andes and Mesoamerica before 20 Ma and 1 otherwise; w fixed at 1 | Fig. S7 |
 
@@ -130,4 +130,4 @@ What the saved outputs show:
 - The time-stratified and root-constrained runs exist only for the July 555-tip inputs. The
   earlier period ends at 200 Ma, not the 100 Ma of the Methods; the tree root is 25.1 Ma, so
   the constraint covers 20-25 Ma.
-- The script that drew the dispersal-summary figure (Fig. S6) was not found.
+- The script that drew the dispersal-summary figure (Fig. 7) was not found.
